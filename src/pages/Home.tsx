@@ -1,9 +1,29 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, HeartPulse, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Stethoscope, Truck, UsersRound } from 'lucide-react';
 import { branches, categories, company } from '../data/company';
 import { CTA, IconArrow, SectionHead } from '../components/Layout';
 
 export default function Home() {
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>('.story-content, .story-images, .services-photo, .services-info, .smartcare-brand, .smartcare-contact, .institutional-copy, .institutional-image, .home-locations, .categories-section .section-head');
+    document.body.classList.add('home-motion');
+    targets.forEach(element => element.classList.add('motion-target'));
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(element => element.classList.add('motion-visible'));
+      return () => document.body.classList.remove('home-motion');
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px 60px 0px' });
+    targets.forEach(element => observer.observe(element));
+    return () => { observer.disconnect(); document.body.classList.remove('home-motion'); };
+  }, []);
   return <>
     <section className="hero canva-hero">
       <div className="canva-hero-layout">
@@ -20,6 +40,8 @@ export default function Home() {
         </div>
         <div className="canva-hero-visual">
           <img src="/images/branch-wide.webp" alt="Authentic Bantu Pharmacy storefront photographed in Kitwe, Zambia" fetchPriority="high" />
+          <div className="hero-photo-inset" aria-hidden="true"><img src="/images/branch-detail.webp" alt="" loading="eager" /></div>
+          <span className="hero-corner-label">HERE FOR YOUR HEALTH</span>
           <div className="canva-image-stamp">BANTU PHARMACY<strong>Care where you are.</strong></div>
           <span className="canva-photo-caption">Our pharmacy · Kitwe</span>
         </div>
