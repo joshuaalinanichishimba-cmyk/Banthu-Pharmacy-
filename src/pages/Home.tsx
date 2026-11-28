@@ -5,22 +5,25 @@ import { CTA, IconArrow, SectionHead } from '../components/Layout';
 
 export default function Home() {
   return <>
-    <section className="hero">
-      <div className="hero-photo" role="img" aria-label="Authentic photograph of Bantu Pharmacy storefront in Kitwe" />
-      <div className="hero-wash" />
-      <div className="hero-grain" aria-hidden="true" />
-      <div className="wrap hero-content">
-        <span className="hero-kicker"><span className="kicker-dash" /> WELCOME TO BANTU PHARMACY LIMITED</span>
-        <h1>Better care.<br /><em>Closer to home.</em></h1>
-        <p>Trusted pharmacy services, quality healthcare products and institutional supply for communities in Kitwe and beyond.</p>
-        <div className="hero-actions">
-          <Link className="button button-cream" to="/products">Explore our products<ArrowUpRight size={18} /></Link>
-          <Link className="button button-ghost" to="/branches"><MapPin size={18} />Find a branch</Link>
+    <section className="hero canva-hero">
+      <div className="canva-hero-layout">
+        <div className="canva-hero-copy">
+          <span className="hero-kicker"><span className="kicker-dash" /> BANTU PHARMACY LIMITED · KITWE</span>
+          <h1>Your health.<br /><em>Our everyday</em><br /> commitment.</h1>
+          <p>Genuine healthcare products, professional pharmacy services and practical support for individuals, families and institutions.</p>
+          <div className="hero-actions">
+            <Link className="button button-cream" to="/products">Explore our services <ArrowUpRight size={18} /></Link>
+            <Link className="button button-ghost" to="/branches"><MapPin size={18} />Find a branch</Link>
+          </div>
+          <div className="hero-footnote"><span className="hero-footnote-line" /> Trying Our Best to Make Your Lives Better.</div>
+          <div className="canva-home-identifier"><i /> ESTABLISHED IN KITWE · 2021</div>
         </div>
-        <div className="hero-footnote"><span className="hero-footnote-line" /> Proudly serving Kitwe since 2021 <span className="hero-footnote-badge">TO LIVE BETTER</span></div>
+        <div className="canva-hero-visual">
+          <img src="/images/branch-wide.webp" alt="Authentic Bantu Pharmacy storefront photographed in Kitwe, Zambia" fetchPriority="high" />
+          <div className="canva-image-stamp">BANTU PHARMACY<strong>Care where you are.</strong></div>
+          <span className="canva-photo-caption">Our pharmacy · Kitwe</span>
+        </div>
       </div>
-      <div className="hero-side-label">BANTU PHARMACY · KITWE, ZAMBIA</div>
-      <div className="hero-est-card"><span>ROOTED IN</span><strong>KITWE</strong><i /><span>ESTABLISHED 2021</span></div>
     </section>
 
     <div className="highlights"><div className="wrap highlights-inner">
