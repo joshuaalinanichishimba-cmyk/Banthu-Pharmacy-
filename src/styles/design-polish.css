@@ -118,3 +118,10 @@
 @media(prefers-reduced-motion:reduce){
  .profile-image-trigger>span{transition:none}
 }
+
+/* Browser QA: on 320px screens long Smart Care emails must not widen contact columns. */
+.contact-layout,.contact-info,.contact-form-card{min-width:0}
+.contact-method{min-width:0}
+.contact-method>div{min-width:0;overflow-wrap:anywhere}
+.contact-method a,.contact-method p{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:850px){.contact-layout{grid-template-columns:minmax(0,1fr)}}
