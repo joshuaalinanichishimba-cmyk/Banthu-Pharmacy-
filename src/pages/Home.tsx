@@ -40,7 +40,6 @@ export default function Home() {
         </div>
         <div className="canva-hero-visual">
           <img src="/images/branch-wide.webp" alt="Authentic Bantu Pharmacy storefront photographed in Kitwe, Zambia" fetchPriority="high" />
-          <div className="hero-photo-inset" aria-hidden="true"><img src="/images/branch-detail.webp" alt="" loading="eager" /></div>
           <span className="hero-corner-label">HERE FOR YOUR HEALTH</span>
           <div className="canva-image-stamp">BANTU PHARMACY<strong>Care where you are.</strong></div>
           <span className="canva-photo-caption">Our pharmacy · Kitwe</span>
