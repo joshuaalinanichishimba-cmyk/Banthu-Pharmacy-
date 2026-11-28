@@ -1,0 +1,148 @@
+/* Bantu Pharmacy footer refinement — designed for real content, all viewport sizes.
+   Intentional green hierarchy; quiet interaction; no gratuitous motion. */
+.footer{
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 100% 0%,rgba(24,115,76,.22),transparent 38%),#052f26;
+  color:#e6f3e9;
+  padding:0;
+}
+.footer::before{
+  content:"";pointer-events:none;position:absolute;right:-260px;top:160px;
+  width:550px;height:550px;border-radius:50%;border:1px solid rgba(201,237,208,.085);
+  box-shadow:0 0 0 85px rgba(201,237,208,.025),0 0 0 170px rgba(201,237,208,.013);
+}
+.footer > .wrap{position:relative;z-index:1}
+.footer-prelude{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:38px;
+  padding:clamp(45px,5vw,75px) 0 clamp(42px,4.8vw,66px);
+  border-bottom:1px solid rgba(204,234,214,.22)
+}
+.footer-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#bbdccc;font-size:.7rem;font-weight:800;letter-spacing:.16em}
+.footer-eyebrow-dot{height:8px;width:8px;border-radius:50%;background:#e73c4c;box-shadow:0 0 0 5px rgba(231,60,76,.1)}
+.footer-prelude h2{font-family:Georgia,'Times New Roman',serif;color:#fff;font-size:clamp(2.5rem,4vw,4.9rem);font-weight:500;line-height:1.07;letter-spacing:-.055em;margin:17px 0 15px;text-wrap:balance}
+.footer-prelude h2 em{color:#cce6cb;font-style:italic;font-weight:400}
+.footer-prelude p{margin:0;max-width:570px;color:#bbd5c9;font-size:1rem;line-height:1.7}
+.footer-prelude-action{
+  min-width:175px;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;
+  background:#d52d3d;color:#fff!important;border:1px solid #d52d3d;padding:18px 22px;
+  font-size:.88rem;font-weight:800;text-decoration:none;transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.footer-prelude-action:hover{background:#ad1e32;transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.footer-prelude-action svg{transition:transform .25s}
+.footer-prelude-action:hover svg{transform:translate(3px,-3px)}
+.footer-top{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr);
+  gap:clamp(25px,4vw,66px);padding:clamp(48px,5.5vw,84px) 0 65px;align-items:start;
+}
+.footer-brand{grid-column:auto;max-width:350px}
+.footer-brand-lockup{
+  display:flex;align-items:center;justify-content:flex-start;
+  max-width:194px!important;width:100%;padding:13px 17px;
+  background:#fff;border-radius:3px;box-shadow:0 9px 24px rgba(0,0,0,.12);
+}
+.footer-brand-lockup img{display:block;max-height:90px;width:auto;max-width:100%;object-fit:contain}
+.footer-brand>p{margin:29px 0 21px;color:#c1d8cb;font-size:.87rem;line-height:1.85;max-width:330px}
+.footer-tagline{font-family:Georgia,'Times New Roman',serif;color:#fff;font-style:italic;font-size:1.33rem;font-weight:500}
+.footer-tagline span{color:#e8374a}
+.footer-links h3,.footer-contact h3{
+  position:relative;margin:5px 0 32px;color:#fff;font-size:.94rem;font-weight:800;letter-spacing:.025em;
+}
+.footer-links h3::after,.footer-contact h3::after{
+  content:"";position:absolute;bottom:-13px;left:0;height:2px;width:30px;background:#dd3444;
+}
+.footer-links a{
+  display:table;width:fit-content;max-width:100%;position:relative;
+  color:#bfd7c8;font-size:.85rem;line-height:1.55;margin:0 0 15px;
+  text-decoration:none;transition:color .23s ease,transform .23s ease;
+}
+.footer-links a:hover{color:#fff;transform:translateX(4px)}
+.footer-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:#a4d6bb;transition:width .3s ease;
+}
+.footer-links a:hover::after{width:100%}
+.footer-links .footer-subhead{margin-top:28px}
+.footer-contact{min-width:0}
+.footer-contact .footer-contact-location,.footer-contact>a:not(.footer-contact-link){
+  display:flex;align-items:flex-start;gap:12px;min-width:0;
+  color:#c5dfcd;font-size:.83rem;line-height:1.65;margin:0 0 19px;text-decoration:none;
+}
+.footer-contact .footer-contact-location svg,.footer-contact>a svg{flex-shrink:0;color:#b8d9c3;margin-top:2px}
+.footer-contact>a:not(.footer-contact-link){transition:color .25s ease,transform .25s ease}
+.footer-contact>a:not(.footer-contact-link):hover{color:#fff;transform:translateX(3px)}
+.footer-contact>a span{min-width:0;overflow-wrap:anywhere}
+.footer-contact small{color:#b6d4c6;font-size:.8rem}
+.footer-contact .footer-contact-link{
+  display:inline-flex;align-items:center;gap:12px;width:fit-content;
+  margin:7px 0 0;color:#fff;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);padding:12px 15px;font-size:.83rem;font-weight:750;
+  text-decoration:none;transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.footer-contact .footer-contact-link:hover{background:rgba(255,255,255,.18);border-color:#c0dfc9;transform:translateY(-2px)}
+.footer-locations{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:23px;
+  margin:0;padding:25px 0;border-top:1px solid rgba(213,237,216,.18);
+  border-bottom:1px solid rgba(213,237,216,.18);
+}
+.footer-locations-heading{color:#a8c7b5;font-size:.66rem;font-weight:850;letter-spacing:.13em;white-space:nowrap}
+.footer-locations-list{display:flex;flex-wrap:wrap;align-items:center;gap:13px 26px}
+.footer-locations-list>span{display:inline-flex;gap:8px;align-items:center;color:#e1efe4;font-size:.82rem}
+.footer-location-dot{width:6px;height:6px;border-radius:50%;background:#e84756;flex-shrink:0}
+.footer-locations-link{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:.78rem;font-weight:750;white-space:nowrap;text-decoration:none}
+.footer-locations-link:hover{color:#cbeacd}
+.footer-locations-link svg{transition:transform .25s}
+.footer-locations-link:hover svg{transform:translate(3px,-3px)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 0 30px;color:#a6c2b2;font-size:.73rem;line-height:1.6}
+.footer-bottom>span:last-child{display:flex;gap:27px;flex-wrap:wrap}
+.footer-bottom a{color:#bbd2c4;text-decoration:none;transition:color .2s}
+.footer-bottom a:hover{color:#fff}
+.footer :focus-visible{outline:3px solid #efc5ab;outline-offset:4px}
+/* Keep the footer readable on tablets rather than forcing tiny columns. */
+@media(max-width:1050px){
+  .footer-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:38px}
+  .footer-brand{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:26px;align-items:center}
+  .footer-brand>p{margin:0;max-width:470px}
+  .footer-tagline{grid-column:2}
+  .footer-locations{grid-template-columns:1fr auto}
+  .footer-locations-heading{grid-column:1/-1}
+}
+@media(max-width:740px){
+  .footer-prelude{grid-template-columns:1fr;gap:23px}
+  .footer-prelude-action{justify-content:center;width:fit-content;min-width:165px}
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 26px;padding:48px 0}
+  .footer-brand{grid-column:1/-1;display:block}
+  .footer-brand>p{margin:24px 0 17px}
+  .footer-contact{grid-column:1/-1}
+  .footer-locations{grid-template-columns:1fr}
+  .footer-locations-heading{grid-column:1}
+  .footer-locations-list{gap:11px 19px}
+  .footer-locations-link{width:fit-content}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:13px}
+}
+@media(max-width:460px){
+  .footer-prelude{padding-top:46px;padding-bottom:42px}
+  .footer-prelude h2{font-size:clamp(2.5rem,11vw,3.8rem)}
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+  .footer-links h3{font-size:.88rem}
+  .footer-links a{font-size:.79rem}
+  .footer-links .footer-subhead{margin-top:25px}
+  .footer-brand-lockup{max-width:180px!important}
+  .footer-contact>a:not(.footer-contact-link){font-size:.82rem}
+  .footer-bottom>span:last-child{gap:19px}
+}
+/* Shared motion refinement. Never hide page contents during navigation.
+   Route sections animate only once while in viewport, not endlessly. */
+@media(prefers-reduced-motion:no-preference){
+ .footer-prelude-action,.footer-contact .footer-contact-link{will-change:auto}
+ .footer-locations-list>span{transition:color .2s ease}
+ .footer-locations-list>span:hover{color:#fff}
+ .reveal-on-scroll.is-visible{animation:site-section-enter .7s cubic-bezier(.2,.68,.25,1) both}
+ @keyframes site-section-enter{
+  from{opacity:.76;transform:translate3d(0,15px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .footer *{animation:none!important;transition:none!important}
+ .reveal-on-scroll,.reveal-on-scroll.is-visible{animation:none!important;opacity:1!important;transform:none!important}
+}
