@@ -1,0 +1,120 @@
+/* Bantu Pharmacy visual QA refinements — reviewed against the rendered site.
+   This layer is intentionally scoped to layout and styling; all verified business facts,
+   routes and functional forms remain in their original components. */
+:root{--forest:#075c35;--forest-dark:#06452f;--green:#009933;--brand-red:#d9232d;--cream:#f7f9f8;--ink:#17251d;--muted:#59645d}
+.header{box-shadow:0 4px 25px rgb(5 47 26 / 6%)}
+.header-inner{min-height:84px;gap:22px}
+.brand{flex:0 0 165px;width:165px;display:flex;align-items:center;justify-content:flex-start;max-height:84px}
+.brand img{width:165px;height:84px;max-height:84px;object-fit:contain}
+.desktop-nav{gap:clamp(13px,1.25vw,22px)}
+.desktop-nav a{font-size:.8rem;white-space:nowrap;letter-spacing:-.01em}
+.header-cta{white-space:nowrap;padding:13px 16px}
+.utility-inner{min-height:34px}
+.page-hero{min-height:290px;background:linear-gradient(110deg,#075c35 0%,#08643d 62%,#0a7046 100%)}
+.page-hero::before{right:-7%;top:-60%;width:490px;height:490px;opacity:.55}
+.page-hero-content{padding-top:61px;padding-bottom:63px;padding-left:25px}
+.page-hero-content::before{content:"";position:absolute;left:0;top:65px;bottom:65px;width:3px;background:#e02e38}
+.page-hero h1{font-size:clamp(2.65rem,4.55vw,4.4rem);line-height:1.06;max-width:850px;letter-spacing:-.055em}
+.page-hero p{max-width:630px;font-size:1rem;line-height:1.66}
+.section{padding-block:clamp(64px,6.3vw,90px)}
+.section-head{margin-bottom:34px}
+.section-head h2{font-size:clamp(2.2rem,3.9vw,3.65rem);line-height:1.08}
+.section-head>div>p{font-size:.98rem;line-height:1.7}
+/* The primary product tile previously had a ~600px blank green centre. */
+.category-grid{gap:15px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+.category-grid .category-tile{min-height:235px;padding:28px 28px 26px;box-shadow:inset 0 0 0 1px rgb(9 54 41 / 7%)}
+.category-grid .category-tile:first-child{min-height:487px;grid-row:span 2;justify-content:center;gap:22px;background:linear-gradient(145deg,#075c35,#075136)}
+.category-grid .category-tile:first-child::after{content:"01";position:absolute;right:-8px;top:8px;font:600 clamp(7rem,13vw,12rem)/1 Georgia,serif;letter-spacing:-.08em;color:rgb(255 255 255 / 7%);pointer-events:none}
+.category-grid .category-tile:first-child .category-index{font-size:.76rem;color:#e2f1e6}
+.category-grid .category-tile:first-child .category-icon{margin-top:6px}
+.category-grid .category-tile:first-child .category-icon svg{width:56px;height:56px}
+.category-grid .category-tile:first-child .category-bottom{margin-top:2px;max-width:340px}
+.category-grid .category-tile:first-child .category-bottom h3{font:500 clamp(2.15rem,3.2vw,3.25rem)/1.07 Georgia,serif;margin-bottom:19px;letter-spacing:-.055em}
+.category-grid .category-tile:first-child .category-bottom p{font-size:1rem;line-height:1.7;color:#d4efde;max-width:280px}
+.category-grid .category-tile:first-child .category-arrow{color:#fff;right:25px;bottom:25px}
+.category-grid .category-tile:not(:first-child) .category-icon svg{width:38px;height:38px}
+.category-grid .category-tile:not(:first-child) .category-bottom{max-width:calc(100% - 28px)}
+.category-grid .category-tile:not(:first-child) .category-bottom h3{font:600 clamp(1.18rem,1.55vw,1.65rem)/1.2 Georgia,serif;letter-spacing:-.035em;margin-bottom:10px}
+.category-grid .category-tile:not(:first-child) .category-bottom p{font-size:.85rem;line-height:1.65;max-width:240px;padding-right:0}
+.category-grid .category-tile:nth-child(4){grid-column:span 2}
+.category-grid .category-tile:nth-child(4) .category-bottom{max-width:410px}
+.category-grid .category-tile:nth-child(4) .category-bottom p{max-width:380px}
+.category-arrow{right:23px;bottom:24px}
+.category-arrow svg{width:20px;height:20px}
+.under-note{margin-top:18px}
+/* Make the genuine company-profile graphic unobscured and readable in lightbox. */
+.about-intro{gap:6%;align-items:start}
+.about-intro>div:first-child{padding-top:18px}
+.about-intro h2{font-size:clamp(2rem,3.25vw,3.35rem);line-height:1.14}
+.about-intro .lead{font-size:1.1rem;line-height:1.76}
+.about-intro-visual{padding:13px 13px 0;background:#fff;box-shadow:0 12px 35px rgb(8 59 34 / 9%);border:1px solid #dae9df}
+.profile-image-trigger{display:flex;flex-direction:column;width:100%;background:#fff;overflow:visible}
+.profile-image-trigger img{width:100%;max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}
+.profile-image-trigger>span{position:static;right:auto;bottom:auto;align-items:center;justify-content:space-between;margin:0;background:#075c35;color:white;box-shadow:none;width:100%;padding:14px 17px;font-size:.88rem}
+.profile-image-trigger:hover>span{background:#0b7545}
+.about-intro-visual>span{margin:0;padding:11px 3px 14px;font-size:.8rem}
+.mission-grid{gap:18px}
+.mission-grid article{padding:clamp(28px,4vw,48px);border-radius:0;box-shadow:none}
+.mission-grid article:first-child{background:#075c35;color:#fff;border-top:5px solid #d9232d}
+.mission-grid article:first-child>span{color:#c3ead2}
+.mission-grid article:first-child h3{color:#fff}
+.mission-grid article:first-child p{color:#e4f3e9}
+.mission-grid article:nth-child(2){background:#fff;border-top:5px solid #009933}
+.mission-grid h3{margin-top:20px;font-size:clamp(1.7rem,2.4vw,2.4rem);line-height:1.15}
+.mission-grid p{font-size:1rem;line-height:1.78}
+.values-list{border-top:2px solid #dce8df}
+.value-line{grid-template-columns:60px 1fr 1.3fr;padding:22px 6px;align-items:start}
+.value-line h3{font-size:1.15rem}
+.value-line p{line-height:1.62}
+.smartcare-contact{box-shadow:0 12px 45px rgb(4 39 28 / 10%)}
+.smartcare-phone{border:1px solid #e2ede4}
+.footer-brand-lockup{max-width:175px}
+.footer-brand-lockup img{max-height:102px}
+@media(max-width:1120px){
+ .header-inner{min-height:75px}
+ .brand,.brand img{width:150px;flex-basis:150px}
+ .brand img{height:75px}
+ .category-grid{grid-template-columns:minmax(0,1.05fr) 1fr}
+ .category-grid .category-tile:first-child{min-height:460px}
+ .category-grid .category-tile:nth-child(4){grid-column:span 1}
+}
+@media(max-width:850px){
+ .brand,.brand img{width:155px;flex-basis:155px}
+ .header-inner{min-height:78px}
+ .brand img{height:76px}
+ .mobile-nav{top:78px}
+ .page-hero-content{padding-block:55px}
+ .page-hero-content::before{top:58px;bottom:55px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category-grid .category-tile:first-child{min-height:450px}
+ .category-grid .category-tile:nth-child(4){grid-column:span 1}
+ .about-intro{gap:30px}
+}
+@media(max-width:620px){
+ .header-inner{min-height:72px}
+ .brand,.brand img{width:132px;flex-basis:132px}
+ .brand img{height:69px}
+ .mobile-nav{top:72px}
+ .page-hero{min-height:0}
+ .page-hero-content{padding:48px 0 51px 17px}
+ .page-hero-content::before{top:51px;bottom:50px;width:3px}
+ .page-hero h1{font-size:clamp(2.25rem,9vw,3.3rem);line-height:1.09}
+ .page-hero p{font-size:.92rem;line-height:1.64}
+ .category-grid{grid-template-columns:1fr;gap:12px}
+ .category-grid .category-tile,.category-grid .category-tile:first-child{grid-row:auto;grid-column:auto;min-height:235px;padding:24px 22px}
+ .category-grid .category-tile:first-child{min-height:315px;gap:11px}
+ .category-grid .category-tile:first-child .category-icon svg{width:40px;height:40px}
+ .category-grid .category-tile:first-child .category-bottom h3{font-size:2.25rem;margin-bottom:10px}
+ .category-grid .category-tile:first-child .category-bottom p{font-size:.89rem}
+ .category-grid .category-tile:not(:first-child) .category-bottom h3{font-size:1.5rem}
+ .about-intro>div:first-child{padding-top:0}
+ .about-intro h2{font-size:2.15rem}
+ .about-intro-visual{padding:8px 8px 0}
+ .mission-grid article{padding:26px 23px}
+ .value-line{grid-template-columns:34px 1fr;gap:12px}
+ .value-line p{grid-column:2}
+ .footer-brand-lockup{max-width:170px}
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-image-trigger>span{transition:none}
+}
