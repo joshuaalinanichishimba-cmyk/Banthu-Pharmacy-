@@ -32,7 +32,7 @@ export default function Home() {
           <h1>Your health.<br /><em>Our everyday</em><br /> commitment.</h1>
           <p>Genuine healthcare products, professional pharmacy services and practical support for individuals, families and institutions.</p>
           <div className="hero-actions">
-            <Link className="button button-cream" to="/products">Explore our services <ArrowUpRight size={18} /></Link>
+            <Link className="button button-cream" to="/services">Explore our services <ArrowUpRight size={18} /></Link>
             <Link className="button button-ghost" to="/branches"><MapPin size={18} />Find a branch</Link>
           </div>
           <div className="hero-footnote"><span className="hero-footnote-line" /> Trying Our Best to Make Your Lives Better.</div>
@@ -41,7 +41,6 @@ export default function Home() {
         <div className="canva-hero-visual">
           <img src="/images/branch-wide.webp" alt="Authentic Bantu Pharmacy storefront photographed in Kitwe, Zambia" fetchPriority="high" />
           <span className="hero-corner-label">HERE FOR YOUR HEALTH</span>
-          <div className="canva-image-stamp">BANTU PHARMACY<strong>Care where you are.</strong></div>
           <span className="canva-photo-caption">Our pharmacy · Kitwe</span>
         </div>
       </div>
