@@ -6,9 +6,12 @@ export const company = {
   province: 'Copperbelt Province',
   country: 'Zambia',
   email: 'bantupharmacy@gmail.com',
+  smartCarePhones: ['+260 975 447 770', '+260 968 282 666'],
+  smartCarePhoneLinks: ['+260975447770', '+260968282666'],
+  smartCareEmail: 'bantupharmacy.smartcare@gmail.com',
   institutionalPhone: '+260 96 929 5766',
   institutionalPhoneLink: '+260969295766',
-  logo: '/images/brand-mark.webp',
+  logo: '/images/branding/bantu-official-logo.png',
   mission: 'To provide Zambians with genuine, quality-assured, distinctive and affordable healthcare products, and to improve access to healthcare for individuals, families and institutions across the country.',
   vision: 'To become a leading healthcare products supplier nationwide, recognised for the quality of our products and the professionalism of our service.',
   aim: 'To make accessible, reliable and affordable pharmaceutical care available to our community, and to build a trusted name in healthcare supply across Zambia.',
@@ -38,7 +41,7 @@ export type Branch = {
 export const branches: Branch[] = [
   { id: 'shop-1', name: 'Shop 1', address: 'Plot 19, Zambia Way, near the Post Office, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
   { id: 'shop-5', name: 'Shop 5', address: 'Shop 5, Plot 19, Zambia Way, near the Post Office, Kitwe 50100, Copperbelt Province, Zambia', phone: '+260 77 909 6020', phoneLink: '+260779096020', photo: '/images/branch-front.webp', hours: { 0: { open: '09:00', close: '12:00' }, 1: { open: '08:00', close: '18:00' }, 2: { open: '08:00', close: '18:00' }, 3: { open: '08:00', close: '18:00' }, 4: { open: '08:00', close: '18:00' }, 5: { open: '08:00', close: '18:00' }, 6: { open: '09:00', close: '16:00' } } },
-  { id: 'shop-20', name: 'Shop 20', address: 'Edinburgh, Obote Avenue, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
+  { id: 'shop-20', name: 'Shop 20', address: 'Shop 20, Edinburgh Hotel, Obote Avenue, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
 ];
 export const categories = [
   { id: 'pharmaceuticals', name: 'Pharmaceuticals', short: 'Prescription and over-the-counter medicines.', description: 'Enquire about prescription and over-the-counter medicines at our pharmacy. Product availability varies by location.', num: '01' },
