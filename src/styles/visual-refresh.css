@@ -152,3 +152,10 @@ body{background:#faf8f2}
  .home-motion .motion-target{opacity:1!important;transform:none!important;transition:none!important}
  .category-grid .category-tile,.services-photo img,.institutional-image img,.canva-hero-visual>img{transition:none!important}
 }
+
+/* Visual QA corrections: readable hero eyebrow and badge fully inside frame. */
+.hero.canva-hero .hero-kicker{color:#0d6947;font-weight:800;letter-spacing:.13em}
+.hero.canva-hero .hero-footnote{color:#46614f}
+.hero.canva-hero .hero-corner-label{right:28px;top:55px;transform:rotate(9deg);letter-spacing:.04em}
+@media(max-width:850px){.hero.canva-hero .hero-corner-label{right:39px;top:45px}}
+@media(max-width:620px){.hero.canva-hero .hero-corner-label{right:25px;top:28px}}
