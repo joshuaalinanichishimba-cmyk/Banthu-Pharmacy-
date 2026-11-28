@@ -8,4 +8,5 @@ import './styles/second-stage.css';
 import './styles/canva-direction.css';
 import './styles/design-polish.css';
 import './styles/visual-refresh.css';
+import './styles/footer-refinement.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
