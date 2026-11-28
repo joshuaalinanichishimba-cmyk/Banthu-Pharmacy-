@@ -34,11 +34,7 @@ body{background:#faf8f2}
 .canva-hero-visual:hover>img{transform:scale(1.025);filter:saturate(1.04)}
 .canva-image-stamp{border-radius:2px;background:#083d2d;box-shadow:0 18px 35px rgba(0,0,0,.19)}
 .canva-photo-caption{color:#3b614a}
-.hero-photo-inset{position:absolute;bottom:88px;left:-38px;z-index:3;width:clamp(118px,12vw,170px);aspect-ratio:4/5;padding:7px;background:#fff;box-shadow:0 20px 45px rgba(9,41,21,.2);transform:rotate(-5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.hero-photo-inset img{width:100%;height:100%;object-fit:cover;object-position:center}
-.canva-hero-visual:hover .hero-photo-inset{transform:translateY(-7px) rotate(-1.5deg)}
-.hero-corner-label{position:absolute;top:61px;right:-19px;z-index:4;display:grid;place-items:center;width:95px;height:95px;border-radius:50%;padding:14px;text-align:center;background:#d52337;color:white;font-size:.64rem;line-height:1.28;font-weight:800;letter-spacing:.085em;transform:rotate(12deg);box-shadow:0 10px 28px rgba(63,25,20,.16)}
-.highlights{background:#fff;border-bottom:1px solid #e3e9df}
+.canva-hero-visual:hover .highlights{background:#fff;border-bottom:1px solid #e3e9df}
 .highlights-inner{padding-block:22px}
 .highlight{transition:transform .3s}
 .highlight:hover{transform:translateY(-3px)}
@@ -102,8 +98,7 @@ body{background:#faf8f2}
  .canva-hero-copy>*:nth-child(3){animation-delay:.19s}
  .canva-hero-copy>*:nth-child(4){animation-delay:.28s}
  .canva-hero-visual>img{animation:photo-in 1.25s both}
- .hero-photo-inset{animation:photo-bob 6s ease-in-out infinite 1.4s}
- .home-motion .motion-target{transition:opacity .75s cubic-bezier(.25,.75,.35,1),transform .75s cubic-bezier(.25,.75,.35,1)}
+  .home-motion .motion-target{transition:opacity .75s cubic-bezier(.25,.75,.35,1),transform .75s cubic-bezier(.25,.75,.35,1)}
  .home-motion .motion-target:not(.motion-visible){opacity:0;transform:translateY(23px)}
  .home-motion .motion-target.motion-visible{opacity:1;transform:translateY(0)}
  @keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
@@ -115,17 +110,13 @@ body{background:#faf8f2}
  .canva-hero-copy{padding:60px 37px}
  .canva-hero-copy h1{font-size:clamp(3rem,5vw,4.6rem)}
  .canva-hero-visual{min-height:590px;padding:26px 24px 57px}
- .hero-photo-inset{left:-18px;width:125px}
- .hero-corner-label{right:-9px;width:79px;height:79px;font-size:.56rem}
-}
+  }
 @media(max-width:850px){
  .canva-hero-layout{grid-template-columns:1fr}
  .canva-hero-copy{padding:clamp(42px,7vw,67px) clamp(22px,6vw,55px)}
  .canva-hero-copy h1{font-size:clamp(3.2rem,8vw,5rem);margin:23px 0}
  .canva-hero-visual{min-height:440px;max-height:570px;padding:22px 26px 53px}
- .hero-photo-inset{left:9px;bottom:65px;width:125px}
- .hero-corner-label{right:13px;top:43px}
- .smartcare-feature{background:linear-gradient(180deg,#064a34 0 51%,#e9f2e6 51%)}
+   .smartcare-feature{background:linear-gradient(180deg,#064a34 0 51%,#e9f2e6 51%)}
  .services-photo{min-height:420px}
 }
 @media(max-width:620px){
@@ -137,9 +128,7 @@ body{background:#faf8f2}
  .hero-actions .button{min-height:46px;padding:11px 15px}
  .canva-hero-visual{min-height:305px;height:360px;padding:13px 16px 35px}
  .canva-hero-visual::before{inset:7px 7px 23px}
- .hero-photo-inset{width:96px;left:4px;bottom:36px;padding:5px}
- .hero-corner-label{width:66px;height:66px;top:29px;right:0;font-size:.47rem}
- .canva-photo-caption{bottom:11px}
+   .canva-photo-caption{bottom:11px}
  .story-primary{height:355px}
  .story-images{padding:0 18px 22px 0}
  .story-content h2{font-size:2.5rem}
@@ -148,14 +137,12 @@ body{background:#faf8f2}
  .smartcare-feature{background:linear-gradient(180deg,#064a34 0 48%,#e9f2e6 48%)}
 }
 @media(prefers-reduced-motion:reduce){
- .canva-hero-copy>*,.canva-hero-visual>img,.hero-photo-inset{animation:none!important}
- .home-motion .motion-target{opacity:1!important;transform:none!important;transition:none!important}
+ .canva-hero-copy>*,.canva-hero-visual>img, .home-motion .motion-target{opacity:1!important;transform:none!important;transition:none!important}
  .category-grid .category-tile,.services-photo img,.institutional-image img,.canva-hero-visual>img{transition:none!important}
 }
 
 /* Visual QA corrections: readable hero eyebrow and badge fully inside frame. */
 .hero.canva-hero .hero-kicker{color:#0d6947;font-weight:800;letter-spacing:.13em}
 .hero.canva-hero .hero-footnote{color:#46614f}
-.hero.canva-hero .hero-corner-label{right:28px;top:55px;transform:rotate(9deg);letter-spacing:.04em}
-@media(max-width:850px){.hero.canva-hero .hero-corner-label{right:39px;top:45px}}
+.hero.canva-hero @media(max-width:850px){.hero.canva-hero .hero-corner-label{right:39px;top:45px}}
 @media(max-width:620px){.hero.canva-hero .hero-corner-label{right:25px;top:28px}}
