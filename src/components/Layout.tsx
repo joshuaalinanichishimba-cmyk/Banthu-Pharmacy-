@@ -30,8 +30,52 @@ export function Layout({ children }: { children: React.ReactNode }) {
     </div></header>
     <nav className={`mobile-nav ${open?'is-open':''}`} id="mobile-navigation" aria-label="Mobile navigation" aria-hidden={!open}>{nav.map(([label,path])=><NavLink tabIndex={open?0:-1} key={path} to={path} onClick={()=>setOpen(false)}>{label}<ArrowUpRight size={16}/></NavLink>)}<Link tabIndex={open?0:-1} className="mobile-request" to="/institutional-supply" onClick={()=>setOpen(false)}>Request a quotation <ArrowRight size={17}/></Link></nav>
     <main id="main">{children}</main>
-    <footer className="footer"><div className="wrap"><div className="footer-top"><div className="footer-brand"><div className="footer-brand-lockup"><img src={company.logo} alt="Bantu Pharmacy Limited"/></div><p>Healthcare products and professional pharmacy services, serving the people of Kitwe and institutions across Zambia.</p><div className="footer-tagline">To Live Better.</div></div><div className="footer-links"><h3>Explore</h3><Link to="/about">About Bantu Pharmacy</Link><Link to="/products">Product categories</Link><Link to="/services">Pharmacy services</Link><Link to="/community">Community involvement</Link><Link to="/faq">Frequently asked questions</Link></div><div className="footer-links"><h3>For organisations</h3><Link to="/institutional-supply">Institutional supply</Link><Link to="/supplier-enquiries">Supplier enquiries</Link><Link to="/branches">Our branches</Link><h3 className="footer-subhead">Our products</h3>{categories.slice(0,2).map(c=><Link to={`/products?category=${c.id}`} key={c.id}>{c.name}</Link>)}</div><div className="footer-contact"><h3>Get in touch</h3><p><MapPin size={17}/><span>Kitwe, Copperbelt Province<br/>Zambia</span></p><a href={`tel:${company.institutionalPhoneLink}`}><Phone size={16}/>{company.institutionalPhone}</a><a href={`mailto:${company.email}`}><Mail size={16}/>{company.email}</a><a href={`mailto:${company.smartCareEmail}`}><Mail size={16}/>Smart Care · {company.smartCareEmail}</a><Link to="/contact" className="footer-contact-link">Contact our team <ArrowUpRight size={15}/></Link></div></div>
-      <div className="footer-locations">{branches.map(b=><span key={b.id}>{b.name} <i/> Kitwe</span>)}</div><div className="footer-bottom"><span>© {new Date().getFullYear()} Bantu Pharmacy Limited. All rights reserved.</span><span><Link to="/privacy">Privacy information</Link><Link to="/terms">Terms of use</Link></span></div></div></footer>
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-prelude">
+          <div className="footer-prelude-copy">
+            <span className="footer-eyebrow"><span aria-hidden="true" className="footer-eyebrow-dot"/> HERE FOR YOUR HEALTH</span>
+            <h2>Let us help you <em>live better.</em></h2>
+            <p>Have a question about our products or services? Our team is here to help.</p>
+          </div>
+          <Link className="footer-prelude-action" to="/contact">Get in touch <ArrowUpRight size={19} aria-hidden="true"/></Link>
+        </div>
+        <div className="footer-top">
+          <div className="footer-brand">
+            <div className="footer-brand-lockup"><img src={company.logo} alt="Bantu Pharmacy Limited"/></div>
+            <p>Healthcare products and professional pharmacy services, serving the people of Kitwe and institutions across Zambia.</p>
+            <div className="footer-tagline">To Live Better<span aria-hidden="true">.</span></div>
+          </div>
+          <nav className="footer-links" aria-label="Footer explore">
+            <h3>Explore</h3>
+            <Link to="/about">About Bantu Pharmacy</Link><Link to="/products">Product categories</Link><Link to="/services">Pharmacy services</Link><Link to="/community">Community involvement</Link><Link to="/faq">Frequently asked questions</Link>
+          </nav>
+          <nav className="footer-links" aria-label="Footer business links">
+            <h3>For organisations</h3>
+            <Link to="/institutional-supply">Institutional supply</Link><Link to="/supplier-enquiries">Supplier enquiries</Link><Link to="/branches">Our branches</Link>
+            <h3 className="footer-subhead">Our products</h3>
+            {categories.slice(0,2).map(category=><Link to={`/products?category=${category.id}`} key={category.id}>{category.name}</Link>)}
+          </nav>
+          <div className="footer-contact">
+            <h3>Get in touch</h3>
+            <div className="footer-contact-location"><MapPin size={18} aria-hidden="true"/><span>Kitwe, Copperbelt Province<br/>Zambia</span></div>
+            <a href={`tel:${company.institutionalPhoneLink}`}><Phone size={18} aria-hidden="true"/><span>{company.institutionalPhone}</span></a>
+            <a href={`mailto:${company.email}`}><Mail size={18} aria-hidden="true"/><span>{company.email}</span></a>
+            <a href={`mailto:${company.smartCareEmail}`}><Mail size={18} aria-hidden="true"/><span>Smart Care<br/><small>{company.smartCareEmail}</small></span></a>
+            <Link to="/contact" className="footer-contact-link">Contact our team <ArrowUpRight size={16} aria-hidden="true"/></Link>
+          </div>
+        </div>
+        <div className="footer-locations">
+          <span className="footer-locations-heading">OUR KITWE LOCATIONS</span>
+          <div className="footer-locations-list">{branches.map(branch=><span key={branch.id}><span aria-hidden="true" className="footer-location-dot"/>{branch.name}</span>)}</div>
+          <Link to="/branches" className="footer-locations-link">View branches <ArrowUpRight size={16} aria-hidden="true"/></Link>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Bantu Pharmacy Limited. All rights reserved.</span>
+          <span><Link to="/privacy">Privacy information</Link><Link to="/terms">Terms of use</Link></span>
+        </div>
+      </div>
+    </footer>
   </div>;
 }
 export function PageHero({eyebrow,title,description,image}: {eyebrow:string;title:string;description:string;image?:string}) {return <section className={`page-hero ${image?'page-hero-photo':''}`}><div className="wrap page-hero-content"><span className="eyebrow light">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div>{image&&<div className="page-hero-image" style={{backgroundImage:`linear-gradient(90deg, #053e33 0%, rgba(5,62,51,.58) 58%, rgba(5,62,51,.16) 100%),url(${image})`}}/>}</section>}
