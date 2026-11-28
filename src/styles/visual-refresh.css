@@ -1,0 +1,154 @@
+/* Bantu Pharmacy · Art-directed website refresh · homepage and shared UI
+   Official brand palette and genuine branch photography only.
+   Respect reduced-motion settings and preserve text contrast. */
+:root{--brand-forest:#064d34;--brand-deep:#073c2a;--brand-mint:#eaf5ed;--brand-paper:#faf8f2;--brand-coral:#d91f31}
+body{background:#faf8f2}
+::selection{background:#d7eee0;color:#073c2a}
+.header{background:#fff;box-shadow:0 3px 24px rgba(6,46,28,.055)}
+.desktop-nav a{transition:color .22s ease}
+.desktop-nav a:hover{color:#b41b2b}
+.header-cta{background:#cc2335;border-radius:4px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.header-cta:hover{background:#aa1427;transform:translateY(-2px);box-shadow:0 9px 20px rgba(145,21,37,.18)}
+/* Editorial hero: quiet cream, expressive typography, authentic storefront. */
+.hero.canva-hero{background:#f5f5eb;color:#083d2b;overflow:hidden}
+.canva-hero-layout{max-width:1580px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:660px;margin-inline:auto}
+.canva-hero-copy{color:#073e2c;padding:75px clamp(38px,6vw,110px);justify-content:center;background:radial-gradient(circle at 3% 12%,rgba(215,236,222,.48),transparent 36%),#f7f8f1}
+.canva-hero-copy::before{content:"";position:absolute;left:0;top:0;width:100%;height:7px;background:linear-gradient(90deg,#0d7346 0 68%,#d92339 68% 100%)}
+.canva-hero-copy::after{height:0}
+.canva-hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;max-width:680px;letter-spacing:-.067em;font-size:clamp(3.4rem,5.4vw,6.45rem);line-height:1.045;color:#063f2b;margin:31px 0 25px;text-wrap:balance}
+.canva-hero-copy h1 em{color:#b91f30;font-weight:400;font-style:italic}
+.canva-hero-copy p{color:#3d594d;font-size:clamp(1.02rem,1.2vw,1.13rem);max-width:475px;line-height:1.8}
+.hero-kicker{color:#146947;font-weight:800;letter-spacing:.15em}
+.kicker-dash{background:#d92339}
+.canva-hero-copy .button-cream{color:white;background:#0b6b45;border:1px solid #0b6b45}
+.canva-hero-copy .button-cream:hover{background:#073d2c;color:#fff;transform:translateY(-3px)}
+.canva-hero-copy .button-ghost{border:1px solid #b9d4c0;color:#104c35;background:transparent}
+.canva-hero-copy .button-ghost:hover{background:#e4efe3;border-color:#0c7348;transform:translateY(-3px)}
+.hero-footnote{color:#536a5b;font-style:italic}
+.hero-footnote-line{background:#b91f30}
+.canva-home-identifier{color:#527262;letter-spacing:.15em}
+.canva-home-identifier i{background:#d92339}
+.canva-hero-visual{background:#e4efe6;padding:32px 31px 69px;min-height:660px}
+.canva-hero-visual::before{inset:17px 17px 52px;border-color:rgba(15,81,51,.2)}
+.canva-hero-visual>img{object-fit:cover;object-position:center center;filter:saturate(.91) contrast(1.025);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s}
+.canva-hero-visual:hover>img{transform:scale(1.025);filter:saturate(1.04)}
+.canva-image-stamp{border-radius:2px;background:#083d2d;box-shadow:0 18px 35px rgba(0,0,0,.19)}
+.canva-photo-caption{color:#3b614a}
+.hero-photo-inset{position:absolute;bottom:88px;left:-38px;z-index:3;width:clamp(118px,12vw,170px);aspect-ratio:4/5;padding:7px;background:#fff;box-shadow:0 20px 45px rgba(9,41,21,.2);transform:rotate(-5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hero-photo-inset img{width:100%;height:100%;object-fit:cover;object-position:center}
+.canva-hero-visual:hover .hero-photo-inset{transform:translateY(-7px) rotate(-1.5deg)}
+.hero-corner-label{position:absolute;top:61px;right:-19px;z-index:4;display:grid;place-items:center;width:95px;height:95px;border-radius:50%;padding:14px;text-align:center;background:#d52337;color:white;font-size:.64rem;line-height:1.28;font-weight:800;letter-spacing:.085em;transform:rotate(12deg);box-shadow:0 10px 28px rgba(63,25,20,.16)}
+.highlights{background:#fff;border-bottom:1px solid #e3e9df}
+.highlights-inner{padding-block:22px}
+.highlight{transition:transform .3s}
+.highlight:hover{transform:translateY(-3px)}
+.highlight svg{color:#0a704a}
+.categories-section{background:#fff}
+.categories-section .section-head h2,.services-showcase .section-head h2,.locations-section .section-head h2{letter-spacing:-.065em}
+.category-grid .category-tile{transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,background .3s}
+.category-grid .category-tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,63,41,.13)}
+.category-grid .category-tile:first-child{background:linear-gradient(145deg,#08563b,#093c2e)}
+.category-grid .category-tile:nth-child(2){background:#f1f6ec}
+.category-grid .category-tile:nth-child(3){background:#f9ede8}
+.category-grid .category-tile:nth-child(4){background:#ecf3f0}
+.category-grid .category-tile:not(:first-child) h3{color:#114632}
+.category-grid .category-tile:not(:first-child) p{color:#526b5c}
+.category-grid .category-arrow{transition:transform .28s ease}
+.category-grid .category-tile:hover .category-arrow{transform:translate(4px,-4px)}
+/* Image composition: different genuine photos in different content sections. */
+.story-section{background:#f4f6ef}
+.story-grid{gap:clamp(32px,6vw,95px)}
+.story-images{padding:0 35px 35px 0}
+.story-primary{height:clamp(390px,42vw,575px);object-fit:cover;object-position:52% center;border-radius:3px;box-shadow:19px 19px 0 #dbe7d9}
+.story-outline{background:#fffdf5;box-shadow:0 8px 25px rgba(9,55,27,.09)}
+.story-content h2{font-size:clamp(2.6rem,4vw,4.3rem);line-height:1.12;letter-spacing:-.055em}
+.story-content h2 em{color:#b42231}
+.story-content .lead{color:#3a5845;line-height:1.75}
+.story-stats{border-top:1px solid #d7e3d6;border-bottom:1px solid #d7e3d6}
+.story-stats strong{color:#0d6d44}
+.services-showcase{background:#fff}
+.services-photo{min-height:530px;overflow:hidden}
+.services-photo img{transition:transform 1s cubic-bezier(.2,.8,.2,1);filter:saturate(.94)}
+.services-photo:hover img{transform:scale(1.045)}
+.services-photo>span{background:#f7f6ed;color:#08452d;padding:12px 22px;box-shadow:0 8px 24px rgba(0,0,0,.11)}
+.service-item{border-bottom:1px solid #dfe9df;transition:padding-left .28s ease}
+.service-item:hover{padding-left:8px}
+.service-item>span{color:#be2738}
+.smartcare-feature{background:linear-gradient(112deg,#064a34 0 54%,#e9f2e6 54% 100%)}
+.smartcare-contact{border:1px solid #d5e5d8;border-top:5px solid #d72236}
+.smartcare-phone{transition:border-color .2s,transform .2s,box-shadow .2s}
+.smartcare-phone:hover{border-color:#18804b;transform:translateX(4px);box-shadow:0 6px 20px rgba(9,55,27,.07)}
+.institutional-feature{background:#073d2c}
+.institutional-image{isolation:isolate}
+.institutional-image img{filter:saturate(.94);transition:transform 1.1s ease}
+.institutional-image:hover img{transform:scale(1.035)}
+.institutional-image-label{background:#f8f6ee;color:#0c4d31;letter-spacing:.1em}
+.locations-section{background:#faf9f3}
+.home-locations{box-shadow:0 16px 45px rgba(15,63,41,.08);background:#eaf2e7}
+.home-locations>img{object-position:center 42%;filter:saturate(.96)}
+.location-panel{background:#eaf2e7}
+.location-row{transition:padding .24s ease,background .24s ease}
+.location-row:hover{padding-inline:12px;background:rgba(255,255,255,.43)}
+.button,.text-link{transition:background .25s,color .25s,border-color .25s,transform .25s}
+.button:hover{transform:translateY(-2px)}
+/* Short page hero, with brand-specific tonal depth and restrained texture. */
+.page-hero{background:radial-gradient(circle at 87% 30%,#147b50 0%,#0b5d40 28%,#06472f 80%);border-bottom:5px solid #e3ece3}
+.page-hero h1{letter-spacing:-.06em}
+.page-hero-content::before{background:#e22437}
+/* Gentle reveal is opt-in by JS observer, so pages remain legible without it. */
+@media(prefers-reduced-motion:no-preference){
+ .canva-hero-copy>*{animation:rise-in .75s both cubic-bezier(.15,.75,.3,1)}
+ .canva-hero-copy>*:nth-child(2){animation-delay:.1s}
+ .canva-hero-copy>*:nth-child(3){animation-delay:.19s}
+ .canva-hero-copy>*:nth-child(4){animation-delay:.28s}
+ .canva-hero-visual>img{animation:photo-in 1.25s both}
+ .hero-photo-inset{animation:photo-bob 6s ease-in-out infinite 1.4s}
+ .home-motion .motion-target{transition:opacity .75s cubic-bezier(.25,.75,.35,1),transform .75s cubic-bezier(.25,.75,.35,1)}
+ .home-motion .motion-target:not(.motion-visible){opacity:0;transform:translateY(23px)}
+ .home-motion .motion-target.motion-visible{opacity:1;transform:translateY(0)}
+ @keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes photo-in{from{opacity:.6;transform:scale(1.075)}to{opacity:1;transform:scale(1)}}
+ @keyframes photo-bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(-3deg)}}
+}
+@media(max-width:1120px){
+ .canva-hero-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:590px}
+ .canva-hero-copy{padding:60px 37px}
+ .canva-hero-copy h1{font-size:clamp(3rem,5vw,4.6rem)}
+ .canva-hero-visual{min-height:590px;padding:26px 24px 57px}
+ .hero-photo-inset{left:-18px;width:125px}
+ .hero-corner-label{right:-9px;width:79px;height:79px;font-size:.56rem}
+}
+@media(max-width:850px){
+ .canva-hero-layout{grid-template-columns:1fr}
+ .canva-hero-copy{padding:clamp(42px,7vw,67px) clamp(22px,6vw,55px)}
+ .canva-hero-copy h1{font-size:clamp(3.2rem,8vw,5rem);margin:23px 0}
+ .canva-hero-visual{min-height:440px;max-height:570px;padding:22px 26px 53px}
+ .hero-photo-inset{left:9px;bottom:65px;width:125px}
+ .hero-corner-label{right:13px;top:43px}
+ .smartcare-feature{background:linear-gradient(180deg,#064a34 0 51%,#e9f2e6 51%)}
+ .services-photo{min-height:420px}
+}
+@media(max-width:620px){
+ .canva-hero-copy{padding:46px 23px 41px}
+ .canva-hero-copy h1{font-size:clamp(2.95rem,11vw,4.4rem);margin:24px 0 21px}
+ .canva-hero-copy p{font-size:.97rem;line-height:1.7}
+ .hero-kicker{font-size:.59rem;letter-spacing:.105em}
+ .hero-actions{gap:10px}
+ .hero-actions .button{min-height:46px;padding:11px 15px}
+ .canva-hero-visual{min-height:305px;height:360px;padding:13px 16px 35px}
+ .canva-hero-visual::before{inset:7px 7px 23px}
+ .hero-photo-inset{width:96px;left:4px;bottom:36px;padding:5px}
+ .hero-corner-label{width:66px;height:66px;top:29px;right:0;font-size:.47rem}
+ .canva-photo-caption{bottom:11px}
+ .story-primary{height:355px}
+ .story-images{padding:0 18px 22px 0}
+ .story-content h2{font-size:2.5rem}
+ .services-photo{min-height:310px}
+ .service-item:hover{padding-left:0}
+ .smartcare-feature{background:linear-gradient(180deg,#064a34 0 48%,#e9f2e6 48%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .canva-hero-copy>*,.canva-hero-visual>img,.hero-photo-inset{animation:none!important}
+ .home-motion .motion-target{opacity:1!important;transform:none!important;transition:none!important}
+ .category-grid .category-tile,.services-photo img,.institutional-image img,.canva-hero-visual>img{transition:none!important}
+}
