@@ -125,3 +125,92 @@
 .contact-method>div{min-width:0;overflow-wrap:anywhere}
 .contact-method a,.contact-method p{overflow-wrap:anywhere;word-break:normal}
 @media(max-width:850px){.contact-layout{grid-template-columns:minmax(0,1fr)}}
+
+
+/* About Us: replace the printed promotional flyer with native, accessible brand content. */
+.about-profile-overview {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:0;
+  padding:clamp(32px,5vw,64px);
+  min-height:410px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#075c35 0%,#05432e 100%);
+  border:1px solid rgba(0,78,41,.16);
+  box-shadow:0 16px 45px rgba(6,52,31,.1);
+  color:#fff;
+}
+.about-profile-overview::after{
+  content:"";
+  position:absolute;
+  right:-125px;
+  top:-100px;
+  width:340px;
+  height:340px;
+  border:1px solid rgba(225,245,229,.14);
+  border-radius:50%;
+  box-shadow:0 0 0 46px rgba(225,245,229,.045),0 0 0 92px rgba(225,245,229,.025);
+  pointer-events:none;
+}
+.about-profile-eyebrow {
+  display:block;
+  position:relative;
+  z-index:1;
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  color:#c7eacb;
+}
+.about-profile-overview h3 {
+  position:relative;
+  z-index:1;
+  font:500 clamp(2.15rem,3vw,3.5rem)/1.1 Georgia,'Times New Roman',serif;
+  letter-spacing:-.05em;
+  color:#fff;
+  margin:22px 0 19px;
+  text-wrap:balance;
+}
+.about-profile-overview h3 em { color:#d2efda;font-weight:400; }
+.about-profile-overview p {
+  position:relative;
+  z-index:1;
+  color:#e5f4e8;
+  font-size:1rem;
+  line-height:1.6;
+}
+.about-profile-facts{
+  position:relative;
+  z-index:1;
+  width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  border-top:1px solid rgba(255,255,255,.25);
+  margin:22px 0 24px;
+  padding-top:22px;
+}
+.about-profile-facts>div{display:flex;flex-direction:column;gap:4px}
+.about-profile-facts strong{font:500 2rem/1 Georgia,'Times New Roman',serif;color:white}
+.about-profile-facts span{font-size:.78rem;color:#d3e6db}
+.about-profile-link{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#fff;
+  font-size:.89rem;
+  font-weight:750;
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+.about-profile-link:hover{color:#ccebd6}
+@media(max-width:620px){
+  .about-profile-overview{min-height:0;padding:32px 24px}
+  .about-profile-overview h3{font-size:2.2rem}
+  .about-profile-facts{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.about-profile-link{transition:none}}
