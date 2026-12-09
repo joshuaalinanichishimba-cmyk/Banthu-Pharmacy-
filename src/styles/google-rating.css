@@ -1,0 +1,23 @@
+/* Google rating section, styled with the existing design tokens. */
+.google-rating-section { background: #fbf8ef; }
+.google-rating-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); }
+.google-rating-score { display: flex; align-items: center; gap: 20px; padding: 40px 44px; background: #eef5ef; }
+.google-rating-score strong { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.4rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.04em; color: var(--forest-dark); font-variant-numeric: tabular-nums; }
+.google-rating-score > div { display: flex; flex-direction: column; gap: 6px; }
+.google-stars { display: inline-flex; gap: 3px; color: #b06b00; }
+.google-stars .full { fill: currentColor; }
+.google-stars .half { fill: rgba(176, 107, 0, .45); }
+.google-count { color: var(--ink); font-weight: 600; }
+.google-rating-score small { color: var(--muted); font-size: .82rem; }
+.google-fallback { margin: 0; color: var(--ink); font-weight: 600; }
+.google-rating-listing { padding: 40px 44px; }
+.google-rating-listing h3 { margin: 6px 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.8rem; color: var(--ink); }
+.google-rating-listing p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); }
+.google-rating-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.google-rating-actions .button { display: inline-flex; align-items: center; gap: 9px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .google-rating-card { grid-template-columns: minmax(0, 1fr); }
+  .google-rating-score, .google-rating-listing { padding: 28px 24px; }
+  .google-rating-actions .button { width: 100%; justify-content: center; }
+}
