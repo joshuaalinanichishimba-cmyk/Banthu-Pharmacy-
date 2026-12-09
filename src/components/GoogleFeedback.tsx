@@ -11,14 +11,30 @@ import { company } from '../data/company';
  * never displays a hard-coded or estimated rating. Set VITE_GOOGLE_RATING_ENDPOINT=""
  * to switch the request off entirely.
  */
-type Rating = { rating: number; count: number; mapsUri?: string };
+type Rating = { rating: number; count: number; mapsUri?: string; asOf?: string };
+
+/**
+ * Optional dated snapshot, "rating|count|YYYY-MM-DD", for hosts that cannot reach the live endpoint.
+ * It is always labelled with its date, and a live rating replaces it as soon as one arrives.
+ */
+const SNAPSHOT: Rating | null = (() => {
+  const raw = import.meta.env.VITE_GOOGLE_RATING_SNAPSHOT as string | undefined;
+  const [r, c, d] = (raw || '').split('|');
+  const rating = Number(r), count = Number(c);
+  return raw && rating > 0 && rating <= 5 && count > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? { rating, count, asOf: d } : null;
+})();
+
+const formatDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
 
 /** Secure Cloudflare Worker that holds the Places API key (integrations/google-rating-worker.js). */
 const ENDPOINT = (import.meta.env.VITE_GOOGLE_RATING_ENDPOINT as string | undefined)
   ?? 'https://bantu-google-rating.joshuaalinanichishimba.workers.dev/';
 
 function useGoogleRating(): Rating | null {
-  const [data, setData] = useState<Rating | null>(null);
+  const [data, setData] = useState<Rating | null>(SNAPSHOT);
   useEffect(() => {
     if (!ENDPOINT) return;  // empty string disables the request
     const controller = new AbortController();
@@ -57,11 +73,12 @@ export function GoogleRatingLine() {
   if (!rating) return null;
   return (
     <p className="rating-line">
-      <span className="visually-hidden">Rated {rating.rating.toFixed(1)} out of 5 on Google from {rating.count} reviews.</span>
+      <span className="visually-hidden">Rated {rating.rating.toFixed(1)} out of 5 on Google from {rating.count} reviews{rating.asOf ? `, as of ${formatDate(rating.asOf)}` : ''}.</span>
       <strong className="rating-num" aria-hidden="true">{rating.rating.toFixed(1)}</strong>
       <span className="rating-meta" aria-hidden="true">
         <Stars value={rating.rating} />
         <span>{rating.count.toLocaleString('en-GB')} Google {rating.count === 1 ? 'review' : 'reviews'}</span>
+        {rating.asOf && <small className="rating-date">As of {formatDate(rating.asOf)}</small>}
       </span>
     </p>
   );
