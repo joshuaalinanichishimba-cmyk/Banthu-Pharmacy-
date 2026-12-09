@@ -1,5 +1,3 @@
-import { asset } from '../lib/asset';
-const GOOGLE_PLACE_ID = 'ChIJZ52I8JnpbBkR4B8R6xrOvzc';
 export const company = {
   name: 'Bantu Pharmacy Limited',
   tagline: 'To Live Better',
@@ -13,9 +11,7 @@ export const company = {
   smartCareEmail: 'bantupharmacy.smartcare@gmail.com',
   institutionalPhone: '+260 96 929 5766',
   institutionalPhoneLink: '+260969295766',
-  logo: asset('/images/branding/bantu-official-logo.png'),
-  /** Same official logo, resized to display size for page weight (design unchanged). */
-  logoSmall: asset('/images/branding/bantu-official-logo-360.webp'),
+  logo: '/images/branding/bantu-official-logo.png',
   mission: 'To provide Zambians with genuine, quality-assured, distinctive and affordable healthcare products, and to improve access to healthcare for individuals, families and institutions across the country.',
   vision: 'To become a leading healthcare products supplier nationwide, recognised for the quality of our products and the professionalism of our service.',
   aim: 'To make accessible, reliable and affordable pharmaceutical care available to our community, and to build a trusted name in healthcare supply across Zambia.',
@@ -29,16 +25,6 @@ export const company = {
   ],
   contactConfirmed: true,
   whatsappNumber: null as string | null,
-  /** Verified Google Business Profile: "Bantu Pharmacy", Shop 5, Zambia Way (address, phone and hours match). */
-  google: {
-    placeId: GOOGLE_PLACE_ID,
-    listingName: 'Bantu Pharmacy',
-    branchId: 'shop-5',
-    mapsUrl: `https://www.google.com/maps/search/?api=1&query=Bantu%20Pharmacy&query_place_id=${GOOGLE_PLACE_ID}`,
-    reviewsUrl: `https://search.google.com/local/reviews?placeid=${GOOGLE_PLACE_ID}`,
-    writeReviewUrl: `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`,
-    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=Bantu%20Pharmacy&destination_place_id=${GOOGLE_PLACE_ID}`,
-  },
   social: [] as Array<{ label: string; url: string }>,
 };
 export type WeekdayHours = { open: string; close: string } | null;
@@ -53,9 +39,9 @@ export type Branch = {
   note?: string;
 };
 export const branches: Branch[] = [
-  { id: 'shop-1', name: 'Shop 1', address: 'Plot 19, Zambia Way, near the Post Office, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Please contact our team for current opening hours and branch enquiries.' },
-  { id: 'shop-5', name: 'Shop 5', address: 'Shop 5, Plot 19, Zambia Way, near the Post Office, Kitwe 50100, Copperbelt Province, Zambia', phone: '+260 77 909 6020', phoneLink: '+260779096020', photo: asset('/images/branch-front.webp'), hours: { 0: { open: '09:00', close: '12:00' }, 1: { open: '08:00', close: '18:00' }, 2: { open: '08:00', close: '18:00' }, 3: { open: '08:00', close: '18:00' }, 4: { open: '08:00', close: '18:00' }, 5: { open: '08:00', close: '18:00' }, 6: { open: '09:00', close: '16:00' } } },
-  { id: 'shop-20', name: 'Shop 20', address: 'Shop 20, Edinburgh Hotel, Obote Avenue, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Please contact our team for current opening hours and branch enquiries.' },
+  { id: 'shop-1', name: 'Shop 1', address: 'Plot 19, Zambia Way, near the Post Office, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
+  { id: 'shop-5', name: 'Shop 5', address: 'Shop 5, Plot 19, Zambia Way, near the Post Office, Kitwe 50100, Copperbelt Province, Zambia', phone: '+260 77 909 6020', phoneLink: '+260779096020', photo: '/images/branch-front.webp', hours: { 0: { open: '09:00', close: '12:00' }, 1: { open: '08:00', close: '18:00' }, 2: { open: '08:00', close: '18:00' }, 3: { open: '08:00', close: '18:00' }, 4: { open: '08:00', close: '18:00' }, 5: { open: '08:00', close: '18:00' }, 6: { open: '09:00', close: '16:00' } } },
+  { id: 'shop-20', name: 'Shop 20', address: 'Shop 20, Edinburgh Hotel, Obote Avenue, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
 ];
 export const categories = [
   { id: 'pharmaceuticals', name: 'Pharmaceuticals', short: 'Prescription and over-the-counter medicines.', description: 'Enquire about prescription and over-the-counter medicines at our pharmacy. Product availability varies by location.', num: '01' },
@@ -64,7 +50,7 @@ export const categories = [
   { id: 'agro', name: 'Agro-veterinary', short: 'Agricultural and animal-care products.', description: 'Agricultural and veterinary product categories for individual and institutional customers.', num: '04' },
 ];
 export const faqs = [
-  { q: 'Where is Bantu Pharmacy located?', a: 'We have three locations in Kitwe: Shop 1 and Shop 5 at Plot 19, Zambia Way, near the Post Office, and Shop 20 at the Edinburgh Hotel on Obote Avenue. Visit Our Branches for addresses and directions.' },
+  { q: 'Where is Bantu Pharmacy located?', a: 'Our company profile lists Shop 1 and Shop 5 at Plot 19, Zambia Way, near the Post Office, and Shop 20 on Obote Avenue, Edinburgh, Kitwe. Visit Our Branches for details.' },
   { q: 'What are the opening hours?', a: 'The published hours for Shop 5 are Monday to Friday 08:00–18:00, Saturday 09:00–16:00, and Sunday 09:00–12:00. Hours for other locations still need confirmation. Holiday hours may differ.' },
   { q: 'How do I check product availability?', a: 'Contact the pharmacy using the published number or business email and describe the product you need. Availability is not shown live on this website.' },
   { q: 'Do you supply hospitals and clinics?', a: 'Yes. Bantu Pharmacy welcomes institutional enquiries from hospitals, clinics, NGOs, businesses and other organisations. Use the Request a Quote form to prepare your enquiry.' },

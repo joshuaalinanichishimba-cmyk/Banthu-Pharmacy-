@@ -1,152 +1,93 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Clock3, HeartPulse, Leaf, Mail, MapPin, Phone, Sparkles, Stethoscope } from 'lucide-react';
-import { photo } from '../lib/asset';
+import { ArrowRight, ArrowUpRight, HeartPulse, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Stethoscope, Truck, UsersRound } from 'lucide-react';
 import { branches, categories, company } from '../data/company';
-import { CTA, SectionHead } from '../components/Layout';
-import { GoogleFeedback } from '../components/GoogleFeedback';
-import { directionsUrl, scheduledStatus } from '../utils/links';
-
-const categoryIcons = [HeartPulse, Stethoscope, Sparkles, Leaf];
-
-function useNow() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => { const t = window.setInterval(() => setNow(new Date()), 60000); return () => window.clearInterval(t); }, []);
-  return now;
-}
+import { CTA, IconArrow, SectionHead } from '../components/Layout';
 
 export default function Home() {
-  const now = useNow();
-  const shop5 = branches.find((b) => b.id === 'shop-5');
-  const status = shop5 ? scheduledStatus(shop5, now) : null;
-
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>('.story-content, .story-images, .services-photo, .services-info, .smartcare-brand, .smartcare-contact, .institutional-copy, .institutional-image, .home-locations, .categories-section .section-head');
+    document.body.classList.add('home-motion');
+    targets.forEach(element => element.classList.add('motion-target'));
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(element => element.classList.add('motion-visible'));
+      return () => document.body.classList.remove('home-motion');
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px 60px 0px' });
+    targets.forEach(element => observer.observe(element));
+    return () => { observer.disconnect(); document.body.classList.remove('home-motion'); };
+  }, []);
   return <>
-    <section className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <span className="eyebrow">Bantu Pharmacy Limited · Kitwe</span>
-          <h1>Healthcare for everyday life, <span className="accent">here in Kitwe.</span></h1>
-          <p className="hero-lead">Genuine pharmaceutical, cosmetic and agro-veterinary products, with professional pharmacy advice for individuals, families and institutions.</p>
+    <section className="hero canva-hero">
+      <div className="canva-hero-layout">
+        <div className="canva-hero-copy">
+          <span className="hero-kicker"><span className="kicker-dash" /> BANTU PHARMACY LIMITED · KITWE</span>
+          <h1>Your health.<br /><em>Our everyday</em><br /> commitment.</h1>
+          <p>Genuine healthcare products, professional pharmacy services and practical support for individuals, families and institutions.</p>
           <div className="hero-actions">
-            <Link className="button button-solid" to="/products">Explore our products <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link className="button button-line" to="/branches"><MapPin size={18} aria-hidden="true" /> Find a branch</Link>
+            <Link className="button button-cream" to="/services">Explore our services <ArrowUpRight size={18} /></Link>
+            <Link className="button button-ghost" to="/branches"><MapPin size={18} />Find a branch</Link>
           </div>
-          <dl className="hero-facts">
-            <div><dt>Established</dt><dd>{company.established}, Kitwe</dd></div>
-            <div><dt>Locations</dt><dd>{branches.length} in Kitwe</dd></div>
-            {status && <div><dt>Shop 5 today</dt><dd className={status.open ? 'is-open' : ''}><Clock3 size={15} aria-hidden="true" /> {status.open ? 'Open now' : 'Closed now'}</dd></div>}
-          </dl>
+          <div className="hero-footnote"><span className="hero-footnote-line" /> Trying Our Best to Make Your Lives Better.</div>
+          <div className="canva-home-identifier"><i /> ESTABLISHED IN KITWE · 2021</div>
         </div>
-        <figure className="hero-figure">
-          <img {...photo('storefront-fascia')} alt="Bantu Pharmacy storefront with its red and green sign in Kitwe" width="828" height="1262" fetchPriority="high" />
-          <figcaption>Pharmaceutical · Cosmetics · Agro-veterinary</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section className="section">
-      <div className="wrap">
-        <SectionHead label="What we offer" title="Four product areas, one trusted pharmacy." description="From everyday medicines to specialised supplies. Product availability varies, so please enquire about specific items before visiting." action={{ text: 'All product categories', to: '/products' }} />
-        <ol className="category-list" data-reveal>
-          {categories.map((category, index) => {
-            const Icon = categoryIcons[index];
-            return <li key={category.id}>
-              <Link to={`/products?category=${category.id}`} className="category-item">
-                <span className="category-num">{category.num}</span>
-                <Icon size={30} strokeWidth={1.4} aria-hidden="true" />
-                <h3>{category.name}</h3>
-                <p>{category.short}</p>
-                <span className="category-go" aria-hidden="true"><ArrowUpRight size={18} /></span>
-              </Link>
-            </li>;
-          })}
-        </ol>
-      </div>
-    </section>
-
-    <section className="section tone-cream">
-      <div className="wrap split split-media-left" data-reveal>
-        <figure className="split-figure">
-          <img {...photo('branch-wide')} alt="Bantu Pharmacy corner storefront with product displays" width="825" height="577" loading="lazy" />
-        </figure>
-        <div className="split-copy">
-          <span className="eyebrow">Our story</span>
-          <h2>Rooted in Kitwe. Committed to better health.</h2>
-          <p className="lead">Bantu Pharmacy Limited was established in {company.established} with a clear purpose: to make reliable and affordable pharmaceutical care accessible to our community.</p>
-          <p>Today we serve walk-in customers and institutions through retail pharmacy services, importing and healthcare product supply.</p>
-          <Link className="text-link" to="/about">About Bantu Pharmacy <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <div className="canva-hero-visual">
+          <img src="/images/branch-wide.webp" alt="Authentic Bantu Pharmacy storefront photographed in Kitwe, Zambia" fetchPriority="high" />
+          <span className="canva-photo-caption">Our pharmacy · Kitwe</span>
         </div>
       </div>
     </section>
 
-    <section className="section">
-      <div className="wrap split split-media-right" data-reveal>
-        <div className="split-copy">
-          <span className="eyebrow">Pharmacy services</span>
-          <h2>Advice you can rely on.</h2>
-          <ol className="numbered">
-            <li><h3>Prescription dispensing</h3><p>Prescription medicines, with guidance from our pharmacy professionals on use according to your prescription.</p></li>
-            <li><h3>Over-the-counter products</h3><p>Everyday healthcare products and the options available at our branches.</p></li>
-            <li><h3>Professional guidance</h3><p>Practical help from our pharmacists and pharmacy technicians with the products we supply.</p></li>
-          </ol>
-          <Link className="text-link" to="/services">Pharmacy services <ArrowUpRight size={17} aria-hidden="true" /></Link>
-        </div>
-        <figure className="split-figure split-figure-tall">
-          <img {...photo('entrance-green')} alt="Entrance to a Bantu Pharmacy branch with branded signage" width="828" height="1109" loading="lazy" />
-        </figure>
-      </div>
-    </section>
+    <div className="highlights"><div className="wrap highlights-inner">
+      <div className="highlight"><HeartPulse size={23} /><span><b>Quality healthcare</b><small>For individuals and families</small></span></div>
+      <div className="highlight"><ShieldCheck size={23} /><span><b>Professional pharmacy team</b><small>Practical advice and support</small></span></div>
+      <div className="highlight"><Truck size={23} /><span><b>Institutional supply</b><small>Supporting organisations</small></span></div>
+    </div></div>
 
-    <section className="smartcare">
-      <div className="wrap smartcare-grid" data-reveal>
-        <div>
-          <span className="eyebrow eyebrow-light">Smart Care by Bantu Pharmacy</span>
-          <h2>Good care starts with a conversation.</h2>
-          <p>Quick and convenient access to the pharmacy team. Call or email to ask about medicines, cosmetics or agro-veterinary products. For prescription medicines, please have your prescription ready.</p>
-        </div>
-        <ul className="smartcare-contacts">
-          {company.smartCarePhones.map((phone, i) => <li key={phone}><a href={`tel:${company.smartCarePhoneLinks[i]}`}><Phone size={19} aria-hidden="true" /><span><small>Call Smart Care</small>{phone}</span></a></li>)}
-          <li><a href={`mailto:${company.smartCareEmail}`}><Mail size={19} aria-hidden="true" /><span><small>Email Smart Care</small>{company.smartCareEmail}</span></a></li>
-        </ul>
-      </div>
-    </section>
+    <section className="section categories-section"><div className="wrap">
+      <SectionHead label="WHAT WE OFFER" title="Care for every part of life." description="From everyday pharmacy needs to specialised supplies, explore the areas in which we serve our community." action={{ text: 'View all products', to: '/products' }} />
+      <div className="category-grid">{categories.map((category, index) => <Link to={`/products?category=${category.id}`} className={`category-tile category-${index + 1}`} key={category.id}>
+        <span className="category-index">{category.num} / PRODUCTS</span>
+        <div className="category-icon">{index === 0 ? <HeartPulse size={33} strokeWidth={1.4} /> : index === 1 ? <Stethoscope size={33} strokeWidth={1.4} /> : index === 2 ? <UsersRound size={33} strokeWidth={1.4} /> : <Truck size={33} strokeWidth={1.4} />}</div>
+        <div className="category-bottom"><h3>{category.name}</h3><p>{category.short}</p></div>
+        <span className="category-arrow"><IconArrow /></span>
+      </Link>)}</div>
+      <p className="under-note">Product availability varies. Please enquire about specific items before visiting.</p>
+    </div></section>
 
-    <section className="section tone-cream">
-      <div className="wrap split split-media-left" data-reveal>
-        <figure className="split-figure">
-          <img {...photo('store-signage')} alt="Bantu Pharmacy signage listing pharmaceutical, cosmetic and agro-veterinary products" width="828" height="611" loading="lazy" />
-        </figure>
-        <div className="split-copy">
-          <span className="eyebrow">For organisations</span>
-          <h2>Your partner in healthcare supply.</h2>
-          <p>We welcome enquiries from hospitals, clinics, NGOs, businesses and public or private institutions seeking pharmaceutical and related products.</p>
-          <div className="button-row">
-            <Link className="button button-solid" to="/institutional-supply">Request a quotation <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <Link className="text-link" to="/supplier-enquiries">Supplier enquiries <ArrowRight size={17} aria-hidden="true" /></Link>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section className="section story-section"><div className="wrap story-grid">
+      <div className="story-images"><img className="story-primary" src="/images/branch-detail.webp" alt="Bantu Pharmacy storefront in Kitwe" loading="lazy" /><div className="story-image-caption">A familiar place for healthcare in Kitwe.</div><div className="story-outline">EST. <strong>2021</strong></div></div>
+      <div className="story-content"><span className="eyebrow">OUR STORY</span><h2>Rooted in Kitwe.<br /><em>Committed to better health.</em></h2><p className="lead">Bantu Pharmacy Limited was established in 2021 with a clear purpose: make reliable and affordable pharmaceutical care accessible to our community.</p><p>Today, we serve walk-in customers and institutions through pharmacy services, healthcare products, importing and supply.</p><div className="story-stats"><div><strong>2021</strong><span>Established in Kitwe</span></div><div><strong>03</strong><span>Locations listed in our company profile</span></div></div><Link className="button button-green" to="/about">Discover our story<ArrowUpRight size={17} /></Link></div>
+    </div></section>
 
-    <section className="section">
-      <div className="wrap">
-        <SectionHead label="Find us" title="Three locations in Kitwe." action={{ text: 'Branch details and hours', to: '/branches' }} />
-        <div className="branch-strip" data-reveal>
-          {branches.map((b) => {
-            const s = scheduledStatus(b, now);
-            return <article key={b.id} className="branch-mini">
-              <h3>{b.name}</h3>
-              <p>{b.id === 'shop-20' ? 'Edinburgh Hotel, Obote Avenue' : 'Plot 19, Zambia Way, near the Post Office'}</p>
-              <p className={`branch-mini-status ${s?.open ? 'is-open' : ''}`}>{s ? s.label : 'Contact us to confirm opening hours'}</p>
-              <a className="text-link" href={directionsUrl(b)} target="_blank" rel="noopener noreferrer">Directions <ArrowUpRight size={16} aria-hidden="true" /></a>
-            </article>;
-          })}
-        </div>
-      </div>
-    </section>
+    <section className="section services-showcase"><div className="wrap">
+      <SectionHead label="PHARMACY SERVICES" title="People first. Always." description="Our pharmacy professionals help customers understand their medication and make informed decisions about healthcare products." />
+      <div className="services-split"><div className="services-photo"><img src="/images/branch-entry.webp" alt="Entrance to Bantu Pharmacy with product and pharmacy signage" loading="lazy" /><span>Visit us in Kitwe</span></div><div className="services-info">
+        <div className="service-item"><span>01</span><div><h3>Prescription dispensing</h3><p>Prescription medicines and support from our pharmacy professionals on medicine use according to a prescription.</p></div></div>
+        <div className="service-item"><span>02</span><div><h3>Over-the-counter products</h3><p>Enquire about everyday healthcare needs and the product options available at our branches.</p></div></div>
+        <div className="service-item"><span>03</span><div><h3>Professional guidance</h3><p>Our pharmacists and pharmacy technicians offer practical assistance with the products we supply.</p></div></div>
+        <Link className="text-link" to="/services">Explore pharmacy services<ArrowUpRight size={18} /></Link>
+      </div></div>
+    </div></section>
 
-    <GoogleFeedback />
+    <section className="smartcare-feature"><div className="smartcare-backdrop" aria-hidden="true" /><div className="wrap smartcare-layout">
+      <div className="smartcare-brand"><span className="smartcare-overline"><MessageCircle size={15} /> A MORE CONVENIENT WAY TO CONNECT</span><h2>Smart Care<br /><em>by Bantu Pharmacy.</em></h2><p>Quick, efficient and convenient access to the pharmacy team. Call or email to ask about products or services.</p><div className="smartcare-specialties"><span>MEDICINES</span><i /><span>COSMETICS</span><i /><span>AGRO-VETERINARY</span></div></div>
+      <div className="smartcare-contact"><span className="eyebrow">SMART CARE SERVICE</span><h3>Good care starts with a conversation.</h3><p>For prescription medicines, please have your prescription ready when you contact the team.</p><div className="smartcare-actions">
+        {company.smartCarePhones.map((phone, index) => <a className="smartcare-phone" key={phone} href={`tel:${company.smartCarePhoneLinks[index]}`}><Phone size={19} /><span><small>CALL SMART CARE</small><strong>{phone}</strong></span><ArrowUpRight size={17} /></a>)}
+        <a className="smartcare-email" href={`mailto:${company.smartCareEmail}`}><Mail size={18} />Email Smart Care<ArrowUpRight size={16} /></a>
+      </div></div>
+    </div></section>
 
-    <CTA title="Your wellbeing matters to us." description="Questions about pharmacy services, product availability or business supply? Our team is here to help." label="Contact Bantu Pharmacy" to="/contact" />
+    <section className="institutional-feature"><div className="wrap institutional-inner"><div className="institutional-copy"><span className="eyebrow light">FOR ORGANISATIONS</span><h2>Your partner in<br /><em>healthcare supply.</em></h2><p>We welcome enquiries from hospitals, clinics, NGOs, businesses and public or private institutions seeking pharmaceutical and related products.</p><div className="institutional-actions"><Link className="button button-cream" to="/institutional-supply">Request a quotation<ArrowUpRight size={17} /></Link><Link to="/supplier-enquiries" className="institutional-secondary">Supplier enquiries<ArrowRight size={17} /></Link></div></div><div className="institutional-image"><img src="/images/store-exterior.webp" alt="Bantu Pharmacy shopfront and product signage in Kitwe" loading="lazy" /><div className="institutional-image-label">RETAIL · IMPORTING · INSTITUTIONAL SUPPLY</div></div></div></section>
+
+    <section className="section locations-section"><div className="wrap"><SectionHead label="FIND US" title="We're part of your community." description="Visit Bantu Pharmacy in Kitwe. Explore addresses and available opening information before setting off." action={{ text: 'All branch information', to: '/branches' }} /><div className="home-locations"><img src="/images/branch-front.webp" alt="Bantu Pharmacy storefront on Zambia Way in Kitwe" loading="lazy" /><div className="location-panel"><span className="eyebrow">OUR LOCATIONS</span><h3>Find a branch near you.</h3>{branches.map(branch => <Link key={branch.id} to={`/branches#${branch.id}`} className="location-row"><span><strong>{branch.name}</strong><small>{branch.id === 'shop-20' ? 'Edinburgh, Obote Avenue' : 'Zambia Way, near the Post Office'}</small></span><ArrowUpRight size={18} /></Link>)}<Link className="text-link" to="/branches">View branch information<ArrowRight size={17} /></Link></div></div></div></section>
+    <CTA title="Your wellbeing matters to us." description="Have a question about pharmacy services, product availability or business supply? Our team is here to help." label="Contact Bantu Pharmacy" to="/contact" />
   </>;
 }

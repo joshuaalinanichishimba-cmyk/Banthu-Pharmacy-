@@ -1,15 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://banthu-pharmacy-website.vercel.app/</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/about</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/products</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/services</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/institutional-supply</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/supplier-enquiries</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/branches</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/community</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/faq</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/contact</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/privacy</loc></url>
-  <url><loc>https://banthu-pharmacy-website.vercel.app/terms</loc></url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>

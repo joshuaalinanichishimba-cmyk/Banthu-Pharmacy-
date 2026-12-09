@@ -1,8 +1,5 @@
-import { company, type Branch } from '../data/company';
-/** Shop 5 has a verified Google listing; other branches fall back to an address search. */
-export const directionsUrl = (b: Branch) => b.id === company.google.branchId
-  ? company.google.directionsUrl
-  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Bantu Pharmacy ${b.name}, ${b.address}`)}`;
+import type { Branch } from '../data/company';
+export const directionsUrl = (b: Branch) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Bantu Pharmacy ${b.name}, ${b.address}`)}`;
 export const mailto = (email: string, subject: string, body: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 export function scheduledStatus(branch: Branch, now = new Date()) {
   if (!branch.hours) return null;
