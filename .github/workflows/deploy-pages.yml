@@ -1,4 +1,4 @@
-name: Deploy Bantu Pharmacy
+name: Deploy Bantu Pharmacy to GitHub Pages
 
 on:
   push:
@@ -19,31 +19,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: redesign/premium-december
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: 22
           cache: npm
 
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
 
-      - name: Configure GitHub Pages paths
+      - name: Build for the /Banthu-Pharmacy-/ subpath
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /Banthu-Pharmacy-/
+
+      # GitHub Pages has no rewrite rules. Give every app route its own index.html so
+      # direct links and refreshes return 200; 404.html handles unknown URLs.
+      - name: Add route entry points, SPA fallback and disable Jekyll
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          for p in Path('src').rglob('*'):
-              if p.suffix in ('.tsx', '.ts', '.css'):
-                  s = p.read_text()
-                  s = s.replace('BrowserRouter', 'HashRouter')
-                  s = s.replace('/images/', '/Banthu-Pharmacy-/images/')
-                  p.write_text(s)
-          PY
-
-      - run: npm run build -- --base=/Banthu-Pharmacy-/
-
-      - run: cp dist/index.html dist/404.html
+          for route in $(grep -oE 'path="/[a-z0-9-]+"' src/App.tsx | cut -d'"' -f2); do
+            mkdir -p "dist${route}"
+            cp dist/index.html "dist${route}/index.html"
+          done
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - uses: actions/configure-pages@v5
 
@@ -58,6 +58,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy website
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
