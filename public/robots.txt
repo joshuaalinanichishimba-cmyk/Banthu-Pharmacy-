@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://banthu-pharmacy-website.vercel.app/sitemap.xml

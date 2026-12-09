@@ -10,7 +10,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const loc=useLocation();
   useEffect(()=>{setOpen(false); window.scrollTo({top:0,behavior:'instant'});},[loc.pathname]);
   useEffect(()=>{
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const targets=[...document.querySelectorAll<HTMLElement>('#main > .page-hero, #main > .section, #main > .highlights, #main > .institutional-feature')];
     targets.forEach((target)=>target.classList.add('reveal-on-scroll'));
     const observer=new IntersectionObserver((entries)=>entries.forEach((entry)=>{
@@ -54,7 +54,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <h3>For organisations</h3>
             <Link to="/institutional-supply">Institutional supply</Link><Link to="/supplier-enquiries">Supplier enquiries</Link><Link to="/branches">Our branches</Link>
             <h3 className="footer-subhead">Our products</h3>
-            {categories.slice(0,2).map(category=><Link to={`/products?category=${category.id}`} key={category.id}>{category.name}</Link>)}
+            {categories.map(category=><Link to={`/products?category=${category.id}`} key={category.id}>{category.name}</Link>)}
           </nav>
           <div className="footer-contact">
             <h3>Get in touch</h3>
@@ -62,7 +62,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <a href={`tel:${company.institutionalPhoneLink}`}><Phone size={18} aria-hidden="true"/><span>{company.institutionalPhone}</span></a>
             <a href={`mailto:${company.email}`}><Mail size={18} aria-hidden="true"/><span>{company.email}</span></a>
             <a href={`mailto:${company.smartCareEmail}`}><Mail size={18} aria-hidden="true"/><span>Smart Care<br/><small>{company.smartCareEmail}</small></span></a>
-            <Link to="/contact" className="footer-contact-link">Contact our team <ArrowUpRight size={16} aria-hidden="true"/></Link>
+            <a href={company.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="footer-review-link">Find us on Google Maps <ArrowUpRight size={16}/></a><Link to="/contact" className="footer-contact-link">Contact our team <ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
         </div>
         <div className="footer-locations">
