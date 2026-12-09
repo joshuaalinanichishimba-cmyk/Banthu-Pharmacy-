@@ -186,7 +186,9 @@ main:focus { outline: none; }
 .feedback-source { display: block; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .feedback-actions { display: grid; gap: 10px; margin-top: 22px; }
 .feedback-note { margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
-.rating-line { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; color: var(--ink); }
+.rating-line { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; color: var(--ink); }
+.rating-num { font-size: 2.4rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rating-meta { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .9rem; white-space: nowrap; }
 .stars { display: inline-flex; gap: 2px; color: #b06b00; }
 .stars .is-full { fill: currentColor; }
 .stars .is-half { fill: rgba(176, 107, 0, .45); }
