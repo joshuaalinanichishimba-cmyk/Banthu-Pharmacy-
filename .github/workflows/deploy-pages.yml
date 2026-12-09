@@ -1,0 +1,62 @@
+name: Deploy Bantu Pharmacy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+
+      - name: Build for the /Banthu-Pharmacy-/ subpath
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /Banthu-Pharmacy-/
+
+      # GitHub Pages has no rewrite rules. Give every app route its own index.html so
+      # direct links and refreshes return 200; 404.html handles unknown URLs.
+      - name: Add route entry points, SPA fallback and disable Jekyll
+        run: |
+          for route in $(grep -oE 'path="/[a-z0-9-]+"' src/App.tsx | cut -d'"' -f2); do
+            mkdir -p "dist${route}"
+            cp dist/index.html "dist${route}/index.html"
+          done
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

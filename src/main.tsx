@@ -10,4 +10,4 @@ import './styles/design-polish.css';
 import './styles/visual-refresh.css';
 import './styles/footer-refinement.css';
 import './styles/corporate.css';
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}><App/></BrowserRouter></React.StrictMode>);
