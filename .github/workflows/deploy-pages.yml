@@ -33,6 +33,8 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: /Banthu-Pharmacy-/
+          # Verified Google rating, shown with its date until the live endpoint answers.
+          VITE_GOOGLE_RATING_SNAPSHOT: 5.0|99|2026-12-09
 
       # GitHub Pages has no rewrite rules. Give every app route its own index.html so
       # direct links and refreshes return 200; 404.html handles unknown URLs.
