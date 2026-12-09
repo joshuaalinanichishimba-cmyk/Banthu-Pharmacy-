@@ -1,8 +1,10 @@
 /**
  * Bantu Pharmacy, live Google rating endpoint (Cloudflare Worker).
  *
- * STATUS: prepared, NOT deployed. It needs a Google Cloud project with billing enabled
- * (Places API (New) requires a billing account), which requires management approval.
+ * Deploy as the Worker "bantu-google-rating" so it is served at
+ * https://bantu-google-rating.joshuaalinanichishimba.workers.dev/ (the address the website and
+ * vercel.json's Content-Security-Policy already expect). Needs a Google Cloud project with billing
+ * enabled (Places API (New) requires a billing account).
  *
  * What it does
  *   GET /  ->  { rating, userRatingCount, googleMapsUri }  for the verified listing
@@ -25,9 +27,8 @@
  *      restrict it to Places API (New), set a quota (e.g. 100 requests/day).
  *   2. Cloudflare: create a Worker from this file, then add the secret:
  *        Settings -> Variables and Secrets -> Add -> Secret -> GOOGLE_PLACES_API_KEY
- *   3. Build the website with VITE_GOOGLE_RATING_ENDPOINT=https://<worker>.workers.dev/
- *      and add that origin to connect-src in vercel.json's Content-Security-Policy.
- *   The site shows no rating at all until all three steps are done, and falls back silently on errors.
+ *   3. Nothing to change on the website: it already requests that address. Until the Worker and
+ *      its secret exist, the request fails and the site simply shows no rating.
  */
 const PLACE_ID = 'ChIJZ52I8JnpbBkR4B8R6xrOvzc';
 const CACHE_SECONDS = 3600;

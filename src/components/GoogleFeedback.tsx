@@ -5,19 +5,22 @@ import { company } from '../data/company';
 /**
  * Live Google rating.
  *
- * The rating is only shown when VITE_GOOGLE_RATING_ENDPOINT points to the secure proxy in
+ * The rating and review count come live from Google through the secure proxy in
  * integrations/google-rating-worker.js (which holds the Places API key server-side).
- * Without it, or if the request fails, no number is shown: the site never displays a
- * hard-coded or estimated rating.
+ * If that endpoint is unavailable or not yet configured, no number is shown: the site
+ * never displays a hard-coded or estimated rating. Set VITE_GOOGLE_RATING_ENDPOINT=""
+ * to switch the request off entirely.
  */
 type Rating = { rating: number; count: number; mapsUri?: string };
 
-const ENDPOINT = import.meta.env.VITE_GOOGLE_RATING_ENDPOINT as string | undefined;
+/** Secure Cloudflare Worker that holds the Places API key (integrations/google-rating-worker.js). */
+const ENDPOINT = (import.meta.env.VITE_GOOGLE_RATING_ENDPOINT as string | undefined)
+  ?? 'https://bantu-google-rating.joshuaalinanichishimba.workers.dev/';
 
 function useGoogleRating(): Rating | null {
   const [data, setData] = useState<Rating | null>(null);
   useEffect(() => {
-    if (!ENDPOINT) return;
+    if (!ENDPOINT) return;  // empty string disables the request
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 5000);
     const run = () =>
@@ -54,9 +57,12 @@ export function GoogleRatingLine() {
   if (!rating) return null;
   return (
     <p className="rating-line">
-      <Stars value={rating.rating} />
       <span className="visually-hidden">Rated {rating.rating.toFixed(1)} out of 5 on Google from {rating.count} reviews.</span>
-      <span aria-hidden="true"><strong>{rating.rating.toFixed(1)}</strong> on Google · {rating.count.toLocaleString('en-GB')} reviews</span>
+      <strong className="rating-num" aria-hidden="true">{rating.rating.toFixed(1)}</strong>
+      <span className="rating-meta" aria-hidden="true">
+        <Stars value={rating.rating} />
+        <span>{rating.count.toLocaleString('en-GB')} Google {rating.count === 1 ? 'review' : 'reviews'}</span>
+      </span>
     </p>
   );
 }
