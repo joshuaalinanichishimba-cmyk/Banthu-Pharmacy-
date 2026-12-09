@@ -29,18 +29,16 @@ export default function Home() {
       <div className="canva-hero-layout">
         <div className="canva-hero-copy">
           <span className="hero-kicker"><span className="kicker-dash" /> BANTU PHARMACY LIMITED · KITWE</span>
-          <h1>Your health.<br /><em>Our everyday</em><br /> commitment.</h1>
+          <h1>Healthcare for<br /> everyday life.<br /><em>Here in Kitwe.</em></h1>
           <p>Genuine healthcare products, professional pharmacy services and practical support for individuals, families and institutions.</p>
           <div className="hero-actions">
             <Link className="button button-cream" to="/services">Explore our services <ArrowUpRight size={18} /></Link>
             <Link className="button button-ghost" to="/branches"><MapPin size={18} />Find a branch</Link>
           </div>
           <div className="hero-footnote"><span className="hero-footnote-line" /> Trying Our Best to Make Your Lives Better.</div>
-          <div className="canva-home-identifier"><i /> ESTABLISHED IN KITWE · 2021</div>
         </div>
         <div className="canva-hero-visual">
           <img src="/images/branch-wide.webp" alt="Authentic Bantu Pharmacy storefront photographed in Kitwe, Zambia" fetchPriority="high" />
-          <span className="canva-photo-caption">Our pharmacy · Kitwe</span>
         </div>
       </div>
     </section>
@@ -52,7 +50,7 @@ export default function Home() {
     </div></div>
 
     <section className="section categories-section"><div className="wrap">
-      <SectionHead label="WHAT WE OFFER" title="Care for every part of life." description="From everyday pharmacy needs to specialised supplies, explore the areas in which we serve our community." action={{ text: 'View all products', to: '/products' }} />
+      <SectionHead label="WHAT WE OFFER" title="Our product categories." description="From everyday pharmacy needs to specialised supplies, explore the areas in which we serve our community." action={{ text: 'View all products', to: '/products' }} />
       <div className="category-grid">{categories.map((category, index) => <Link to={`/products?category=${category.id}`} className={`category-tile category-${index + 1}`} key={category.id}>
         <span className="category-index">{category.num} / PRODUCTS</span>
         <div className="category-icon">{index === 0 ? <HeartPulse size={33} strokeWidth={1.4} /> : index === 1 ? <Stethoscope size={33} strokeWidth={1.4} /> : index === 2 ? <UsersRound size={33} strokeWidth={1.4} /> : <Truck size={33} strokeWidth={1.4} />}</div>
@@ -63,13 +61,13 @@ export default function Home() {
     </div></section>
 
     <section className="section story-section"><div className="wrap story-grid">
-      <div className="story-images"><img className="story-primary" src="/images/branch-detail.webp" alt="Bantu Pharmacy storefront in Kitwe" loading="lazy" /><div className="story-image-caption">A familiar place for healthcare in Kitwe.</div><div className="story-outline">EST. <strong>2021</strong></div></div>
-      <div className="story-content"><span className="eyebrow">OUR STORY</span><h2>Rooted in Kitwe.<br /><em>Committed to better health.</em></h2><p className="lead">Bantu Pharmacy Limited was established in 2021 with a clear purpose: make reliable and affordable pharmaceutical care accessible to our community.</p><p>Today, we serve walk-in customers and institutions through pharmacy services, healthcare products, importing and supply.</p><div className="story-stats"><div><strong>2021</strong><span>Established in Kitwe</span></div><div><strong>03</strong><span>Locations listed in our company profile</span></div></div><Link className="button button-green" to="/about">Discover our story<ArrowUpRight size={17} /></Link></div>
+      <div className="story-images"><img className="story-primary" src="/images/branch-detail.webp" alt="Bantu Pharmacy storefront in Kitwe" loading="lazy" /><div className="story-image-caption">A familiar place for healthcare in Kitwe.</div></div>
+      <div className="story-content"><span className="eyebrow">OUR STORY</span><h2>Rooted in Kitwe.<br /><em>Committed to better health.</em></h2><p className="lead">Bantu Pharmacy Limited was established in 2021 with a clear purpose: make reliable and affordable pharmaceutical care accessible to our community.</p><p>Today, we serve walk-in customers and institutions through pharmacy services, healthcare products, importing and supply.</p><div className="story-stats"><div><strong>2021</strong><span>Established in Kitwe</span></div><div><strong>{branches.length}</strong><span>Branches in Kitwe</span></div></div><Link className="button button-green" to="/about">Discover our story<ArrowUpRight size={17} /></Link></div>
     </div></section>
 
     <section className="section services-showcase"><div className="wrap">
-      <SectionHead label="PHARMACY SERVICES" title="People first. Always." description="Our pharmacy professionals help customers understand their medication and make informed decisions about healthcare products." />
-      <div className="services-split"><div className="services-photo"><img src="/images/branch-entry.webp" alt="Entrance to Bantu Pharmacy with product and pharmacy signage" loading="lazy" /><span>Visit us in Kitwe</span></div><div className="services-info">
+      <SectionHead label="PHARMACY SERVICES" title="Pharmacy services and advice." description="Our pharmacy professionals help customers understand their medication and make informed decisions about healthcare products." />
+      <div className="services-split"><div className="services-photo"><img src="/images/branch-entry.webp" alt="Entrance to Bantu Pharmacy with product and pharmacy signage" loading="lazy" /></div><div className="services-info">
         <div className="service-item"><span>01</span><div><h3>Prescription dispensing</h3><p>Prescription medicines and support from our pharmacy professionals on medicine use according to a prescription.</p></div></div>
         <div className="service-item"><span>02</span><div><h3>Over-the-counter products</h3><p>Enquire about everyday healthcare needs and the product options available at our branches.</p></div></div>
         <div className="service-item"><span>03</span><div><h3>Professional guidance</h3><p>Our pharmacists and pharmacy technicians offer practical assistance with the products we supply.</p></div></div>
@@ -85,9 +83,10 @@ export default function Home() {
       </div></div>
     </div></section>
 
-    <section className="institutional-feature"><div className="wrap institutional-inner"><div className="institutional-copy"><span className="eyebrow light">FOR ORGANISATIONS</span><h2>Your partner in<br /><em>healthcare supply.</em></h2><p>We welcome enquiries from hospitals, clinics, NGOs, businesses and public or private institutions seeking pharmaceutical and related products.</p><div className="institutional-actions"><Link className="button button-cream" to="/institutional-supply">Request a quotation<ArrowUpRight size={17} /></Link><Link to="/supplier-enquiries" className="institutional-secondary">Supplier enquiries<ArrowRight size={17} /></Link></div></div><div className="institutional-image"><img src="/images/store-exterior.webp" alt="Bantu Pharmacy shopfront and product signage in Kitwe" loading="lazy" /><div className="institutional-image-label">RETAIL · IMPORTING · INSTITUTIONAL SUPPLY</div></div></div></section>
+    <section className="institutional-feature"><div className="wrap institutional-inner"><div className="institutional-copy"><span className="eyebrow light">FOR ORGANISATIONS</span><h2>Your partner in<br /><em>healthcare supply.</em></h2><p>We welcome enquiries from hospitals, clinics, NGOs, businesses and public or private institutions seeking pharmaceutical and related products.</p><div className="institutional-actions"><Link className="button button-cream" to="/institutional-supply">Request a quotation<ArrowUpRight size={17} /></Link><Link to="/supplier-enquiries" className="institutional-secondary">Supplier enquiries<ArrowRight size={17} /></Link></div></div><div className="institutional-image"><img src="/images/store-exterior.webp" alt="Bantu Pharmacy shopfront and product signage in Kitwe" loading="lazy" /></div></div></section>
 
     <section className="section locations-section"><div className="wrap"><SectionHead label="FIND US" title="We're part of your community." description="Visit Bantu Pharmacy in Kitwe. Explore addresses and available opening information before setting off." action={{ text: 'All branch information', to: '/branches' }} /><div className="home-locations"><img src="/images/branch-front.webp" alt="Bantu Pharmacy storefront on Zambia Way in Kitwe" loading="lazy" /><div className="location-panel"><span className="eyebrow">OUR LOCATIONS</span><h3>Find a branch near you.</h3>{branches.map(branch => <Link key={branch.id} to={`/branches#${branch.id}`} className="location-row"><span><strong>{branch.name}</strong><small>{branch.id === 'shop-20' ? 'Edinburgh, Obote Avenue' : 'Zambia Way, near the Post Office'}</small></span><ArrowUpRight size={18} /></Link>)}<Link className="text-link" to="/branches">View branch information<ArrowRight size={17} /></Link></div></div></div></section>
+    <section className="section feedback-section"><div className="wrap feedback-inner"><div><span className="eyebrow">CUSTOMER FEEDBACK</span><h2>Tell us about your visit.</h2><p>Share your honest experience at our Zambia Way pharmacy. Your feedback helps us improve.</p></div><a className="button button-green" href={company.googleReviewUrl} target="_blank" rel="noopener noreferrer">Find us on Google Maps <ArrowUpRight size={17}/></a></div></section>
     <CTA title="Your wellbeing matters to us." description="Have a question about pharmacy services, product availability or business supply? Our team is here to help." label="Contact Bantu Pharmacy" to="/contact" />
   </>;
 }

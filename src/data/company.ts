@@ -25,6 +25,7 @@ export const company = {
   ],
   contactConfirmed: true,
   whatsappNumber: null as string | null,
+  googleReviewUrl: 'https://www.google.com/maps/search/?api=1&query=Bantu+Pharmacy%2C+Shop+5%2C+Zambia+Way%2C+near+Post+Office%2C+Kitwe%2C+Zambia',
   social: [] as Array<{ label: string; url: string }>,
 };
 export type WeekdayHours = { open: string; close: string } | null;
@@ -39,9 +40,9 @@ export type Branch = {
   note?: string;
 };
 export const branches: Branch[] = [
-  { id: 'shop-1', name: 'Shop 1', address: 'Plot 19, Zambia Way, near the Post Office, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
+  { id: 'shop-1', name: 'Shop 1', address: 'Plot 19, Zambia Way, near the Post Office, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Please contact our team for current opening hours and branch enquiries.' },
   { id: 'shop-5', name: 'Shop 5', address: 'Shop 5, Plot 19, Zambia Way, near the Post Office, Kitwe 50100, Copperbelt Province, Zambia', phone: '+260 77 909 6020', phoneLink: '+260779096020', photo: '/images/branch-front.webp', hours: { 0: { open: '09:00', close: '12:00' }, 1: { open: '08:00', close: '18:00' }, 2: { open: '08:00', close: '18:00' }, 3: { open: '08:00', close: '18:00' }, 4: { open: '08:00', close: '18:00' }, 5: { open: '08:00', close: '18:00' }, 6: { open: '09:00', close: '16:00' } } },
-  { id: 'shop-20', name: 'Shop 20', address: 'Shop 20, Edinburgh Hotel, Obote Avenue, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Branch-specific telephone and opening times awaiting confirmation.' },
+  { id: 'shop-20', name: 'Shop 20', address: 'Shop 20, Edinburgh Hotel, Obote Avenue, Kitwe, Copperbelt Province, Zambia', phone: null, phoneLink: null, photo: null, hours: null, note: 'Please contact our team for current opening hours and branch enquiries.' },
 ];
 export const categories = [
   { id: 'pharmaceuticals', name: 'Pharmaceuticals', short: 'Prescription and over-the-counter medicines.', description: 'Enquire about prescription and over-the-counter medicines at our pharmacy. Product availability varies by location.', num: '01' },
