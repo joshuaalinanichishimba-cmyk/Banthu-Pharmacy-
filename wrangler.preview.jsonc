@@ -1,0 +1,16 @@
+// Preview deployment for management review. Used only by the separate
+// "bantu-pharmacy-preview" Worker (deploy command:
+//   npx wrangler deploy --config wrangler.preview.jsonc).
+// The live "bantu-pharmacy" Worker is not affected by this file.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bantu-pharmacy-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
