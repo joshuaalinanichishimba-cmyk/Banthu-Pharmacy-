@@ -1,17 +1,26 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-const info: Record<string,[string,string]> = {
-  '/':['Bantu Pharmacy Limited | To Live Better','Bantu Pharmacy Limited in Kitwe, Zambia. Explore pharmacy services, product categories, branches and institutional healthcare supply.'],
-  '/about':['About Us | Bantu Pharmacy Limited','Learn about Bantu Pharmacy Limited, established in Kitwe in 2021, our mission, vision and values.'],
-  '/products':['Products | Bantu Pharmacy Limited','Explore pharmaceuticals, surgical products, personal care and agro-veterinary product categories in Kitwe.'],
-  '/services':['Pharmacy Services | Bantu Pharmacy Limited','Discover prescription dispensing and pharmaceutical guidance available through Bantu Pharmacy.'],
-  '/institutional-supply':['Institutional Supply | Bantu Pharmacy Limited','Prepare an institutional healthcare supply quotation enquiry for Bantu Pharmacy Limited in Zambia.'],
-  '/supplier-enquiries':['Supplier Enquiries | Bantu Pharmacy Limited','Information for pharmaceutical manufacturers, distributors and suppliers interested in working with Bantu Pharmacy.'],
-  '/branches':['Our Branches | Bantu Pharmacy Limited','Find Bantu Pharmacy branch addresses in Kitwe, including Zambia Way and Edinburgh, Obote Avenue.'],
-  '/community':['Community Involvement | Bantu Pharmacy Limited','Read about Bantu Pharmacy community outreach and health awareness activities.'],
-  '/faq':['Frequently Asked Questions | Bantu Pharmacy Limited','Find answers to questions about branches, pharmacy opening hours, products and quotations.'],
-  '/contact':['Contact Us | Bantu Pharmacy Limited','Contact Bantu Pharmacy Limited for product, institutional, supplier and general enquiries in Kitwe.'],
-  '/privacy':['Privacy Information | Bantu Pharmacy Limited','Information about how the Bantu Pharmacy website works and its external contact links.'],
-  '/terms':['Website Terms | Bantu Pharmacy Limited','Important information about the use of the Bantu Pharmacy Limited website.'],
-};
-export function Seo(){const {pathname}=useLocation(); useEffect(()=>{const [title,description]=info[pathname]||['Page not found | Bantu Pharmacy Limited',''];document.title=title;const el=document.querySelector('meta[name="description"]');el?.setAttribute('content',description);},[pathname]);return null;}
+import meta from '../data/routes.json';
+
+const SITE = ((import.meta.env.VITE_SITE_URL as string | undefined) || meta.defaultSiteUrl).replace(/\/$/, '');
+function setMeta(selector: string, attr: 'content' | 'href', value: string) { document.head.querySelector(selector)?.setAttribute(attr, value); }
+
+/** Keeps title, description, canonical and social tags in sync on client-side navigation. The same values are written into static HTML at build time (scripts/prerender.mjs). */
+export function Seo() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const route = meta.routes.find((r) => r.path === pathname);
+    const title = route?.title ?? 'Page not found | Bantu Pharmacy Limited';
+    const description = route?.description ?? 'The page you were looking for could not be found. Search the Bantu Pharmacy Limited website or return home.';
+    document.title = title;
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    setMeta('meta[property="og:url"]', 'content', `${SITE}${pathname}`);
+    setMeta('link[rel="canonical"]', 'href', `${SITE}${route ? pathname : '/'}`);
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!route) { if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); } robots.content = 'noindex'; }
+    else robots?.remove();
+  }, [pathname]);
+  return null;
+}

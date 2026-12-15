@@ -1,6 +1,53 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Clock3, MapPin, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Copy, Info, Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { branches, company } from '../data/company';
-import { PageHero } from '../components/Layout';
-import { directionsUrl, scheduledStatus } from '../utils/links';
-export default function Branches(){const [now,setNow]=useState(()=>new Date());useEffect(()=>{const t=setInterval(()=>setNow(new Date()),60000);return()=>clearInterval(t)},[]);useEffect(()=>{if(location.hash){setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),100)}},[]);return <><PageHero eyebrow="VISIT BANTU PHARMACY" title="Your pharmacy, here in Kitwe." description="Find branch addresses, get directions and see opening information where it has been confirmed." image="/images/branch-front.webp"/><section className="section"><div className="wrap"><div className="branch-intro"><div><span className="eyebrow">OUR BRANCHES</span><h2>Find your nearest location.</h2></div><p>Our company profile lists three locations in Kitwe. Branch-specific contact details and opening hours are shown only where supported by the profile.</p></div><div className="branch-list">{branches.map((b,i)=>{const status=scheduledStatus(b,now);return <article className="branch-card" id={b.id} key={b.id}><div className="branch-photo">{b.photo?<img loading="lazy" src={b.photo} alt="Photograph of Bantu Pharmacy storefront in Kitwe"/>:<div className="branch-photo-empty"><MapPin size={39} strokeWidth={1.2}/><span>BANTU PHARMACY<br/>KITWE</span><small>Branch photograph to be confirmed</small></div>}<span className="branch-badge">LOCATION {String(i+1).padStart(2,'0')}</span></div><div className="branch-body"><span className="eyebrow">KITWE, ZAMBIA</span><h3>{b.name}</h3><p className="branch-address"><MapPin size={19}/>{b.address}</p>{status&&<p className={`branch-status ${status.open?'open':''}`}><Clock3 size={17}/>{status.label}</p>}{b.hours&&<div className="branch-hours"><strong>Published opening hours</strong><span>Mon–Fri: 08:00–18:00</span><span>Saturday: 09:00–16:00</span><span>Sunday: 09:00–12:00</span><small>Public holidays and unexpected closures may affect hours.</small></div>}{b.note&&<p className="branch-unconfirmed">{b.note}</p>}<div className="branch-actions"><a className="button button-green" href={directionsUrl(b)} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={16}/></a>{b.phoneLink&&<a className="button button-outline" href={`tel:${b.phoneLink}`}><Phone size={16}/> Call this branch</a>}</div></div></article>})}</div><div className="branch-general"><strong>Institutional and general business enquiries</strong><a href={`tel:${company.institutionalPhoneLink}`}>{company.institutionalPhone}</a><a href={`mailto:${company.email}`}>{company.email}</a></div><div className="notice"><MapPin size={22}/><p>Branch details are taken from the supplied company profile. The placement of Shop 20's contact number in the profile conflicts with the Shop 5 contact page; the Shop 20 number is therefore not displayed pending confirmation. Directions open a text-based map search rather than assuming unverified coordinates.</p></div></div></section></>}
+import { copyText, directionsUrl, hoursRows, lusakaNow } from '../utils/links';
+import { PageHero, Photo, SectionHead } from '../components/ui';
+import { BranchStatus } from '../components/BranchStatus';
+import { GoogleRating } from '../components/GoogleRating';
+
+export default function Branches() {
+  const [copied, setCopied] = useState('');
+  const today = lusakaNow().day;
+  return <>
+    <PageHero eyebrow="Our branches" title="Your pharmacy, here in Kitwe." lead="Addresses, published opening hours, telephone and directions. Opening status uses Kitwe time and the hours the company has published.">
+      <nav className="branch-jump" aria-label="Jump to a branch">{branches.map((b) => <a key={b.id} className="btn btn-sm btn-outline" href={`#${b.id}`}>{b.name}</a>)}</nav>
+    </PageHero>
+    <section className="section" aria-label="Branch details">
+      <div className="wrap">
+        {branches.map((b, i) => {
+          const rows = hoursRows(b);
+          return <article key={b.id} id={b.id} className="branch-card" aria-labelledby={`${b.id}-t`}>
+            {b.photo ? <Photo name={b.photo.replace('/images/', '').replace('.webp', '')} alt={`Bantu Pharmacy ${b.name} storefront in Kitwe`} sizes="(min-width: 960px) 45vw, 100vw" width={828} height={625} />
+              : <div className="branch-placeholder" aria-hidden="true"><span>Location {String(i + 1).padStart(2, '0')}</span><strong>{b.name}</strong><span>Kitwe · Zambia</span></div>}
+            <div className="branch-body">
+              <span className="eyebrow">Location {String(i + 1).padStart(2, '0')}</span>
+              <h2 id={`${b.id}-t`}>{b.name}</h2>
+              <address><MapPin size={18} aria-hidden="true" />{b.address}</address>
+              <BranchStatus branch={b} />
+              {rows.length > 0 && <table className="hours"><caption>Published opening hours</caption><tbody>
+                {rows.map((r) => <tr key={r.label} className={r.days.includes(today) ? 'today' : ''}><th scope="row">{r.label}</th><td>{r.text}</td></tr>)}
+              </tbody></table>}
+              {b.hours && <p className="small muted">Public holidays and unexpected closures may affect hours. Please call ahead on public holidays.</p>}
+              {b.note && <div className="notice"><Info size={18} aria-hidden="true" /><p>Telephone number and opening hours for {b.name} are awaiting confirmation. For now, use the business line <a href={`tel:${company.institutionalPhoneLink}`}>{company.institutionalPhone}</a> or Smart Care.</p></div>}
+              <div className="btn-row">
+                <a className="btn" href={directionsUrl(b)} target="_blank" rel="noopener noreferrer"><Navigation size={17} aria-hidden="true" />Get directions<span className="visually-hidden"> (opens Google Maps)</span></a>
+                {b.phoneLink && <a className="btn btn-outline" href={`tel:${b.phoneLink}`}><Phone size={17} aria-hidden="true" />Call {b.phone}</a>}
+                <button type="button" className="btn btn-outline" onClick={async () => setCopied((await copyText(`Bantu Pharmacy ${b.name}, ${b.address}`)) ? `${b.name} address copied.` : 'Copy failed.')}><Copy size={16} aria-hidden="true" />Copy address</button>
+              </div>
+            </div>
+          </article>;
+        })}
+        <p className="copy-status" role="status" style={{ marginTop: 12 }}>{copied}</p>
+        <div className="two-col" style={{ marginTop: 40, gap: 16 }}>
+          <div className="notice"><Phone size={20} aria-hidden="true" /><p><strong>Business and institutional enquiries:</strong> <a href={`tel:${company.institutionalPhoneLink}`}>{company.institutionalPhone}</a> · <a href={`mailto:${company.email}`}><Mail size={14} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px' }} /> {company.email}</a></p></div>
+          <div className="notice"><MapPin size={20} aria-hidden="true" /><p>Directions open a Google Maps search for the published address, so the website does not rely on unverified map coordinates. <Link to="/smart-care">Smart Care</Link> can help if you cannot find us.</p></div>
+        </div>
+      </div>
+    </section>
+    <section className="section tone-mist" aria-labelledby="rv">
+      <div className="wrap"><SectionHead eyebrow="Customer feedback" id="rv" title="Read or write a Google review." /><GoogleRating /></div>
+    </section>
+  </>;
+}

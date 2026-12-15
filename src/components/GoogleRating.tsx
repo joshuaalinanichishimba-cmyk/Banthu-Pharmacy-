@@ -1,48 +1,19 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, MapPin, PenLine, Star } from 'lucide-react';
-import { SectionHead } from './Layout';
+import { RATING_ENDPOINT, SNAPSHOT, googleLinks, type Rating } from '../data/google';
 
-/**
- * Google rating for the verified listing "Bantu Pharmacy" (Shop 5, Zambia Way, Kitwe),
- * Place ID ChIJZ52I8JnpbBkR4B8R6xrOvzc: address, phone and hours match the website.
- *
- * The rating comes live from the secure endpoint in integrations/google-rating-worker.js when it is
- * configured. Until then a verified snapshot (VITE_GOOGLE_RATING_SNAPSHOT="rating|count|YYYY-MM-DD")
- * is shown, always with its date. Nothing is shown if neither is available.
- */
-const PLACE_ID = 'ChIJZ52I8JnpbBkR4B8R6xrOvzc';
-const links = {
-  reviews: `https://search.google.com/local/reviews?placeid=${PLACE_ID}`,
-  write: `https://search.google.com/local/writereview?placeid=${PLACE_ID}`,
-};
-const ENDPOINT = (import.meta.env.VITE_GOOGLE_RATING_ENDPOINT as string | undefined)
-  ?? 'https://bantu-google-rating.joshuaalinanichishimba.workers.dev/';
+const formatDate = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
-type Rating = { rating: number; count: number; asOf?: string };
-
-const SNAPSHOT: Rating | null = (() => {
-  const raw = import.meta.env.VITE_GOOGLE_RATING_SNAPSHOT as string | undefined;
-  const [r, c, d] = (raw || '').split('|');
-  const rating = Number(r), count = Number(c);
-  return raw && rating > 0 && rating <= 5 && count > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? { rating, count, asOf: d } : null;
-})();
-
-const formatDate = (iso: string) => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-};
-
-function useGoogleRating() {
+/** Dated snapshot by default; replaced by a live server-side endpoint only when one is configured. Never blocks rendering. */
+export function useGoogleRating() {
   const [data, setData] = useState<Rating | null>(SNAPSHOT);
   useEffect(() => {
-    if (!ENDPOINT) return;
+    if (!RATING_ENDPOINT) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 5000);
-    fetch(ENDPOINT, { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((json) => {
-        if (json && typeof json.rating === 'number' && typeof json.userRatingCount === 'number') setData({ rating: json.rating, count: json.userRatingCount });
-      })
+    fetch(RATING_ENDPOINT, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => { if (json && typeof json.rating === 'number' && typeof json.userRatingCount === 'number' && json.rating <= 5 && json.userRatingCount > 0) setData({ rating: json.rating, count: json.userRatingCount }); })
       .catch(() => undefined)
       .finally(() => window.clearTimeout(timer));
     return () => { controller.abort(); window.clearTimeout(timer); };
@@ -50,31 +21,29 @@ function useGoogleRating() {
   return data;
 }
 
+export function Stars({ value, size = 20 }: { value: number; size?: number }) {
+  return <span className="rating-stars" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={size} strokeWidth={1.5} className={value >= n - 0.25 ? '' : 'empty'} fill={value >= n - 0.25 ? 'currentColor' : 'none'} />)}</span>;
+}
+
 export function GoogleRating() {
   const rating = useGoogleRating();
-  return <section className="section google-rating-section"><div className="wrap">
-    <SectionHead label="CUSTOMER FEEDBACK" title="Rated by our customers on Google." description="Read what customers say about Bantu Pharmacy, or share your own honest experience. Reviews are written and published on Google." />
-    <div className="google-rating-card">
-      <div className="google-rating-score">
-        {rating ? <>
-          <span className="visually-hidden">Rated {rating.rating.toFixed(1)} out of 5 on Google from {rating.count} reviews{rating.asOf ? `, as of ${formatDate(rating.asOf)}` : ''}.</span>
-          <strong aria-hidden="true">{rating.rating.toFixed(1)}</strong>
-          <div aria-hidden="true">
-            <span className="google-stars">{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={22} strokeWidth={1.5} className={rating.rating >= n - 0.25 ? 'full' : rating.rating >= n - 0.75 ? 'half' : ''} />)}</span>
-            <span className="google-count">{rating.count.toLocaleString('en-GB')} Google reviews</span>
-            {rating.asOf && <small>As of {formatDate(rating.asOf)}</small>}
-          </div>
-        </> : <p className="google-fallback">See our reviews on Google.</p>}
-      </div>
-      <div className="google-rating-listing">
-        <span className="eyebrow">GOOGLE BUSINESS PROFILE</span>
-        <h3>Bantu Pharmacy</h3>
-        <p><MapPin size={16} aria-hidden="true" /> Shop 5, Zambia Way, near the Post Office, Kitwe</p>
-        <div className="google-rating-actions">
-          <a className="button button-green" href={links.write} target="_blank" rel="noopener noreferrer"><PenLine size={17} aria-hidden="true" />Write a review on Google</a>
-          <a className="button button-outline" href={links.reviews} target="_blank" rel="noopener noreferrer">Read our Google reviews<ArrowUpRight size={17} aria-hidden="true" /></a>
-        </div>
-      </div>
+  return <div className="rating-band" id="reviews">
+    <div className="rating-score">
+      {rating ? <>
+        <p className="visually-hidden">Rated {rating.rating.toFixed(1)} out of 5 on Google from {rating.count} reviews{rating.asOf ? `, as of ${formatDate(rating.asOf)}` : ''}.</p>
+        <strong aria-hidden="true">{rating.rating.toFixed(1)}</strong>
+        <div aria-hidden="true"><Stars value={rating.rating} /><span className="rating-count">{rating.count.toLocaleString('en-GB')} Google reviews</span>{rating.asOf && <span className="rating-asof">As of {formatDate(rating.asOf)}</span>}</div>
+      </> : <p className="lead">Read what customers say about us on Google.</p>}
     </div>
-  </div></section>;
+    <div className="rating-body">
+      <span className="eyebrow">Google Business Profile</span>
+      <h3>Bantu Pharmacy, Shop 5</h3>
+      <address><MapPin size={16} aria-hidden="true" />Zambia Way, near the Post Office, Kitwe</address>
+      <div className="btn-row">
+        <a className="btn" href={googleLinks.reviews} target="_blank" rel="noopener noreferrer">Read Google reviews<ArrowUpRight size={17} aria-hidden="true" /><span className="visually-hidden"> (opens Google)</span></a>
+        <a className="btn btn-outline" href={googleLinks.write} target="_blank" rel="noopener noreferrer"><PenLine size={17} aria-hidden="true" />Write a review<span className="visually-hidden"> (opens Google)</span></a>
+      </div>
+      <p className="rating-attrib">Ratings and reviews are written by customers and published by Google. This rating is for the Shop 5 listing only.</p>
+    </div>
+  </div>;
 }

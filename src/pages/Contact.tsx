@@ -1,9 +1,61 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { branches, company } from '../data/company';
-import { CTA, PageHero } from '../components/Layout';
-import { mailto } from '../utils/links';
-export default function Contact(){const [params]=useSearchParams();const [choice,setChoice]=useState('General enquiry');const topic=params.get('topic')||'';const [values,setValues]=useState({name:'',contact:'',branch:'',message:topic});const update=(name:keyof typeof values,value:string)=>setValues(s=>({...s,[name]:value}));const prepared=mailto(company.email,`${choice} - Bantu Pharmacy`, `Enquiry type: ${choice}\nName: ${values.name.trim()}\nReply contact: ${values.contact.trim()}\nPreferred branch: ${values.branch||'Not specified'}\n\nMessage:\n${values.message.trim()}`);const valid=values.name.trim()&&values.contact.trim()&&values.message.trim();return <><PageHero eyebrow="GET IN TOUCH" title="We're here to listen." description="Ask about pharmacy services, product availability, institutional supply or your nearest branch."/><section className="section"><div className="wrap contact-layout"><div className="contact-info"><span className="eyebrow">LET'S TALK</span><h2>How can we help you today?</h2><p>Whether you're visiting as a customer or contacting us on behalf of an organisation, our team can point you in the right direction.</p><div className="contact-method"><Phone size={22}/><div><span>BUSINESS ENQUIRIES</span><a href={`tel:${company.institutionalPhoneLink}`}>{company.institutionalPhone}</a></div></div><div className="contact-method"><Mail size={22}/><div><span>EMAIL US</span><a href={`mailto:${company.email}`}>{company.email}</a></div></div><div className="contact-method"><Phone size={22}/><div><span>SMART CARE</span>{company.smartCarePhones.map((phone,i)=><a className="smart-care-link" key={phone} href={`tel:${company.smartCarePhoneLinks[i]}`}>{phone}</a>)}<a className="smart-care-link" href={`mailto:${company.smartCareEmail}`}>{company.smartCareEmail}</a></div></div><div className="contact-method"><MapPin size={22}/><div><span>VISIT US</span><p>Zambia Way and Edinburgh, Obote Avenue<br/>Kitwe, Copperbelt Province</p></div></div><img className="contact-photo" src="/images/branch-front.webp" alt="Bantu Pharmacy entrance in Kitwe" loading="lazy"/></div><div className="contact-form-card"><span className="eyebrow">SEND AN ENQUIRY</span><h3>Prepare a message</h3><p>Your details stay in this page until you choose to open your email application.</p><form onSubmit={e=>{e.preventDefault();if(valid)window.location.href=prepared}}><div className="form-row"><label>Your name <span>*</span><input required maxLength={100} autoComplete="name" value={values.name} onChange={e=>update('name',e.target.value)} placeholder="Full name"/></label><label>Email or phone <span>*</span><input required maxLength={120} autoComplete="email" value={values.contact} onChange={e=>update('contact',e.target.value)} placeholder="How can we reach you?"/></label></div><label>What is your enquiry about? <span>*</span><select value={choice} onChange={e=>setChoice(e.target.value)}><option>General enquiry</option><option>Product availability</option><option>Pharmacy services</option><option>Institutional supply</option><option>Supplier enquiry</option><option>Branch information</option></select></label><label>Preferred branch (optional)<select value={values.branch} onChange={e=>update('branch',e.target.value)}><option value="">Not specified</option>{branches.map(b=><option key={b.id}>{b.name}</option>)}</select></label><label>Your message <span>*</span><textarea required rows={6} maxLength={4000} value={values.message} onChange={e=>update('message',e.target.value)} placeholder="How can we assist you? Please do not include medical records or prescription details."/></label><p className="form-helper"><ShieldCheck size={16}/> Do not include confidential medical or patient information.</p><button type="submit" className="button button-green full">Open email to send enquiry <Mail size={17}/></button><p className="form-footnote">This does not submit automatically. Review and send the prepared email in your own email application.</p></form></div></div></section><CTA title="Prefer to visit in person?" description="Find our Kitwe branch locations and check the opening information available for each shop." label="Explore our branches" to="/branches"/></>}
+import { useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Building2, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { branches, company, primaryBranch } from '../data/company';
+import { mailto, whatsappUrl } from '../utils/links';
+import { Eyebrow, PageHero, Photo } from '../components/ui';
+import { BranchStatus } from '../components/BranchStatus';
 
-
+const TOPICS = ['General enquiry', 'Product availability', 'Pharmacy services', 'Smart Care', 'Institutional supply', 'Supplier enquiry', 'Branch information', 'Website feedback'];
+export default function Contact() {
+  const [params] = useSearchParams();
+  const [v, setV] = useState({ topic: TOPICS.includes(params.get('topic') ?? '') ? params.get('topic')! : 'General enquiry', name: '', reply: '', branch: '', message: params.get('message') ?? '' });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((o) => ({ ...o, [k]: e.target.value }));
+  const body = `Enquiry type: ${v.topic}\nName: ${v.name.trim()}\nReply to: ${v.reply.trim()}\nPreferred branch: ${v.branch || 'Not specified'}\n\n${v.message.trim()}`;
+  const wa = whatsappUrl(body);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const err: Record<string, string> = {};
+    if (!v.name.trim()) err.name = 'Enter your name.';
+    if (v.reply.trim().length < 6) err.reply = 'Enter an email address or phone number so we can reply.';
+    if (v.message.trim().length < 5) err.message = 'Write a short message.';
+    setErrors(err);
+    if (!Object.keys(err).length) window.location.href = mailto(company.email, `${v.topic}: Bantu Pharmacy website`, body);
+  };
+  const f = (k: string) => ({ id: `c-${k}`, 'aria-invalid': !!errors[k] || undefined, 'aria-describedby': errors[k] ? `c-${k}-e` : undefined });
+  const E = ({ k }: { k: string }) => (errors[k] ? <span className="field-error" id={`c-${k}-e`}>{errors[k]}</span> : null);
+  return <>
+    <PageHero eyebrow="Contact" title="We’re here to help." lead="Choose the quickest route below, or prepare a message for our team." />
+    <section className="section"><div className="wrap two-col">
+      <div className="stack">
+        <Eyebrow>Direct contact</Eyebrow>
+        <div className="contact-methods">
+          <div className="contact-method"><MessageCircle size={22} aria-hidden="true" /><h3>Smart Care · medicines and products</h3>{company.smartCarePhones.map((p, i) => <a key={p} href={`tel:${company.smartCarePhoneLinks[i]}`}>{p}</a>)}<a href={`mailto:${company.smartCareEmail}`}>{company.smartCareEmail}</a></div>
+          <div className="contact-method"><Phone size={22} aria-hidden="true" /><h3>{primaryBranch.name} pharmacy, Zambia Way</h3>{primaryBranch.phoneLink && <a href={`tel:${primaryBranch.phoneLink}`}>{primaryBranch.phone}</a>}<BranchStatus branch={primaryBranch} compact /></div>
+          <div className="contact-method"><Building2 size={22} aria-hidden="true" /><h3>Business and institutional enquiries</h3><a href={`tel:${company.institutionalPhoneLink}`}>{company.institutionalPhone}</a><a href={`mailto:${company.email}`}>{company.email}</a></div>
+          <div className="contact-method"><MapPin size={22} aria-hidden="true" /><h3>Visit us</h3><p>Zambia Way, near the Post Office, and Obote Avenue (Edinburgh), Kitwe</p><Link to="/branches">Branch details and directions</Link></div>
+        </div>
+        <Photo name="branch-front" alt="Bantu Pharmacy shopfront on Zambia Way, Kitwe" sizes="(min-width: 960px) 40vw, 100vw" width={828} height={625} />
+      </div>
+      <div className="form-card">
+        <h2>Prepare a message</h2>
+        <p className="muted">Your message opens in your own email app for you to review and send. The website does not send or store it.</p>
+        <form className="form" onSubmit={submit} noValidate>
+          <label className="field" htmlFor="c-topic">What is it about?<select id="c-topic" value={v.topic} onChange={set('topic')}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select></label>
+          {v.topic === 'Institutional supply' && <p className="notice"><span>For itemised orders, the <Link to="/institutional-supply">quotation request</Link> is quicker.</span></p>}
+          {v.topic === 'Supplier enquiry' && <p className="notice"><span>Suppliers can use the dedicated <Link to="/supplier-enquiries">supplier introduction</Link>.</span></p>}
+          <div className="form-row">
+            <label className="field" htmlFor="c-name">Your name <span className="req" aria-hidden="true">*</span><input {...f('name')} maxLength={100} autoComplete="name" value={v.name} onChange={set('name')} /><E k="name" /></label>
+            <label className="field" htmlFor="c-reply">Email or phone <span className="req" aria-hidden="true">*</span><input {...f('reply')} maxLength={120} autoComplete="email" value={v.reply} onChange={set('reply')} /><E k="reply" /></label>
+          </div>
+          <label className="field" htmlFor="c-branch">Preferred branch<select id="c-branch" value={v.branch} onChange={set('branch')}><option value="">Not specified</option>{branches.map((b) => <option key={b.id}>{b.name}</option>)}</select></label>
+          <label className="field" htmlFor="c-message">Your message <span className="req" aria-hidden="true">*</span><textarea {...f('message')} rows={6} maxLength={4000} value={v.message} onChange={set('message')} /><E k="message" /></label>
+          <p className="form-help"><ShieldCheck size={16} aria-hidden="true" />Please do not include medical records, diagnoses or prescription images.</p>
+          <button type="submit" className="btn btn-block"><Mail size={18} aria-hidden="true" />Open in my email app</button>
+          {wa && <a className="btn btn-outline btn-block" href={wa} target="_blank" rel="noopener noreferrer">Send with WhatsApp</a>}
+        </form>
+      </div>
+    </div></section>
+  </>;
+}

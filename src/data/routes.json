@@ -1,0 +1,20 @@
+{
+  "siteName": "Bantu Pharmacy Limited",
+  "defaultSiteUrl": "https://bantu-pharmacy.joshuaalinanichishimba.workers.dev",
+  "ogImage": "/images/og-bantu-pharmacy.jpg",
+  "routes": [
+    { "path": "/", "title": "Bantu Pharmacy Limited | To Live Better | Pharmacy in Kitwe, Zambia", "description": "Bantu Pharmacy Limited, Kitwe, Zambia. To Live Better: pharmacy services, healthcare products, Smart Care, branch information and institutional pharmaceutical supply since 2021." },
+    { "path": "/about", "title": "About Us | Bantu Pharmacy Limited, Kitwe", "description": "Established in Kitwe in 2021, Bantu Pharmacy Limited serves individuals, families and institutions. Our mission, vision, values and what To Live Better means to us." },
+    { "path": "/products", "title": "Product Categories | Bantu Pharmacy Limited, Kitwe", "description": "Pharmaceuticals, surgical supplies, cosmetics and personal care, and agro-veterinary products in Kitwe. Prepare a product enquiry for our pharmacy team." },
+    { "path": "/services", "title": "Pharmacy Services | Bantu Pharmacy Limited, Kitwe", "description": "Prescription dispensing, over-the-counter products and practical guidance from pharmacy professionals at Bantu Pharmacy in Kitwe, Zambia." },
+    { "path": "/smart-care", "title": "Smart Care | Bantu Pharmacy Limited", "description": "Smart Care by Bantu Pharmacy: call or email the pharmacy team about medicines, cosmetics, agro-veterinary products and services." },
+    { "path": "/institutional-supply", "title": "Institutional Pharmaceutical Supply in Zambia | Bantu Pharmacy Limited", "description": "Hospitals, clinics, NGOs, businesses and institutions can prepare an itemised quotation request for pharmaceutical and surgical supplies from Bantu Pharmacy Limited." },
+    { "path": "/supplier-enquiries", "title": "Supplier Enquiries | Bantu Pharmacy Limited", "description": "Manufacturers, distributors and authorised suppliers can introduce their products and commercial terms to Bantu Pharmacy Limited in Kitwe, Zambia." },
+    { "path": "/branches", "title": "Our Branches in Kitwe | Bantu Pharmacy Limited", "description": "Bantu Pharmacy branch addresses on Zambia Way and Obote Avenue, Kitwe: published opening hours, telephone, directions and Google reviews." },
+    { "path": "/community", "title": "Community Involvement | Bantu Pharmacy Limited", "description": "How Bantu Pharmacy takes part in community outreach, health awareness and education in Kitwe and the Copperbelt." },
+    { "path": "/faq", "title": "Frequently Asked Questions | Bantu Pharmacy Limited", "description": "Answers about Bantu Pharmacy branches, opening hours, product availability, prescriptions, Smart Care, institutional supply and supplier enquiries." },
+    { "path": "/contact", "title": "Contact Us | Bantu Pharmacy Limited, Kitwe", "description": "Contact Bantu Pharmacy Limited in Kitwe by telephone or email for product, Smart Care, institutional, supplier and general enquiries." },
+    { "path": "/privacy", "title": "Privacy Information | Bantu Pharmacy Limited", "description": "How the Bantu Pharmacy Limited website handles the information you choose to share." },
+    { "path": "/terms", "title": "Terms of Use | Bantu Pharmacy Limited", "description": "Important information about using the Bantu Pharmacy Limited website." }
+  ]
+}
