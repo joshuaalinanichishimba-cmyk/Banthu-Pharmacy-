@@ -74,3 +74,9 @@ export function useReveal(dep: unknown) {
     return () => { io.disconnect(); els.forEach((el) => el.classList.remove('reveal', 'is-visible')); };
   }, [dep]);
 }
+
+/** Lets long email addresses wrap at sensible points (after dots and before @) on narrow screens. */
+export function BreakableEmail({ email }: { email: string }) {
+  const parts = email.split(/(?=@)|(?<=\.)/);
+  return <>{parts.map((p, i) => <span key={i}>{i > 0 && <wbr />}{p}</span>)}</>;
+}

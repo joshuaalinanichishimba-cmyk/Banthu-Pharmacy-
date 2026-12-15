@@ -30,6 +30,7 @@ export default function Contact() {
     <section className="section"><div className="wrap two-col">
       <div className="stack">
         <Eyebrow>Direct contact</Eyebrow>
+        <h2 className="visually-hidden">Ways to contact us</h2>
         <div className="contact-methods">
           <div className="contact-method"><MessageCircle size={22} aria-hidden="true" /><h3>Smart Care · medicines and products</h3>{company.smartCarePhones.map((p, i) => <a key={p} href={`tel:${company.smartCarePhoneLinks[i]}`}>{p}</a>)}<a href={`mailto:${company.smartCareEmail}`}>{company.smartCareEmail}</a></div>
           <div className="contact-method"><Phone size={22} aria-hidden="true" /><h3>{primaryBranch.name} pharmacy, Zambia Way</h3>{primaryBranch.phoneLink && <a href={`tel:${primaryBranch.phoneLink}`}>{primaryBranch.phone}</a>}<BranchStatus branch={primaryBranch} compact /></div>

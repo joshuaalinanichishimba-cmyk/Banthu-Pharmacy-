@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock3, FileText, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { company, smartCare } from '../data/company';
-import { Eyebrow, NextStep, PageHero, SectionHead } from '../components/ui';
+import { Eyebrow, NextStep, PageHero, SectionHead, BreakableEmail } from '../components/ui';
 
 export default function SmartCare() {
   return <>
@@ -16,7 +16,7 @@ export default function SmartCare() {
         </div>
         <div className="sc-card">
           {company.smartCarePhones.map((p, i) => <a key={p} href={`tel:${company.smartCarePhoneLinks[i]}`}><span className="sc-icon"><Phone size={20} aria-hidden="true" /></span><small>Call Smart Care, line {i + 1}</small><strong>{p}</strong><ArrowUpRight className="go" size={20} aria-hidden="true" /></a>)}
-          <a href={`mailto:${company.smartCareEmail}?subject=${encodeURIComponent('Smart Care enquiry')}`}><span className="sc-icon"><Mail size={20} aria-hidden="true" /></span><small>Email Smart Care</small><strong>{company.smartCareEmail.split('@')[0]}<wbr />@{company.smartCareEmail.split('@')[1]}</strong><ArrowUpRight className="go" size={20} aria-hidden="true" /></a>
+          <a href={`mailto:${company.smartCareEmail}?subject=${encodeURIComponent('Smart Care enquiry')}`}><span className="sc-icon"><Mail size={20} aria-hidden="true" /></span><small>Email Smart Care</small><strong><BreakableEmail email={company.smartCareEmail} /></strong><ArrowUpRight className="go" size={20} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

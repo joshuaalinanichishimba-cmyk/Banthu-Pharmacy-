@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ClipboardList, Droplet, HeartPulse, Info, Mail, MapPin, MessageCircle, Navigation, PawPrint, Phone, Search, Stethoscope } from 'lucide-react';
 import { branches, categories, company, primaryBranch, services, smartCare } from '../data/company';
 import { directionsUrl } from '../utils/links';
-import { Eyebrow, Photo, SectionHead, Slogan, useReveal } from '../components/ui';
+import { Eyebrow, Photo, SectionHead, Slogan, useReveal, BreakableEmail } from '../components/ui';
 import { BranchStatus } from '../components/BranchStatus';
 import { GoogleRating, Stars, useGoogleRating } from '../components/GoogleRating';
 import { googleLinks } from '../data/google';
@@ -102,7 +102,7 @@ export default function Home() {
         </div>
         <div className="smartcare-lines" data-reveal>
           {company.smartCarePhones.map((p, i) => <a key={p} className="sc-line" href={`tel:${company.smartCarePhoneLinks[i]}`}><span className="sc-icon"><Phone size={20} aria-hidden="true" /></span><span className="sc-label">Call Smart Care</span><strong>{p}</strong><ArrowUpRight className="sc-go" size={22} aria-hidden="true" /></a>)}
-          <a className="sc-line" href={`mailto:${company.smartCareEmail}`}><span className="sc-icon"><Mail size={20} aria-hidden="true" /></span><span className="sc-label">Email Smart Care</span><strong className="sc-email">{company.smartCareEmail.split('@')[0]}<wbr />@{company.smartCareEmail.split('@')[1]}</strong><ArrowUpRight className="sc-go" size={22} aria-hidden="true" /></a>
+          <a className="sc-line" href={`mailto:${company.smartCareEmail}`}><span className="sc-icon"><Mail size={20} aria-hidden="true" /></span><span className="sc-label">Email Smart Care</span><strong className="sc-email"><BreakableEmail email={company.smartCareEmail} /></strong><ArrowUpRight className="sc-go" size={22} aria-hidden="true" /></a>
           <p className="after-list"><Link className="link-arrow" to="/smart-care">How Smart Care works<ArrowUpRight size={16} aria-hidden="true" /></Link></p>
         </div>
       </div>

@@ -6,6 +6,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
+    manifest: true,
     rollupOptions: {
       output: {
         // React and the router change rarely: a separate chunk stays cached across content updates.

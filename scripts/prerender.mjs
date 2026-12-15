@@ -3,7 +3,7 @@
 // Search engines and social previews therefore see route-specific metadata without running JavaScript.
 // Files are written as /about.html etc. so that Cloudflare (html_handling: auto-trailing-slash),
 // Vercel (cleanUrls) and GitHub Pages all serve them at /about without a redirect.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -12,6 +12,17 @@ const dist = join(root, 'dist');
 const meta = JSON.parse(readFileSync(join(root, 'src/data/routes.json'), 'utf8'));
 const site = (process.env.SITE_URL || process.env.VITE_SITE_URL || meta.defaultSiteUrl).replace(/\/$/, '');
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
+const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
+const pageFile = { '/about': 'About', '/products': 'Products', '/services': 'Services', '/smart-care': 'SmartCare', '/institutional-supply': 'Institutional', '/supplier-enquiries': 'Supplier', '/branches': 'Branches', '/community': 'Community', '/faq': 'Faq', '/contact': 'Contact', '/privacy': 'Legal', '/terms': 'Legal' };
+/** modulepreload tags for a route's own chunk and its imports, fetched in parallel with the main bundle. */
+function preloadsFor(path) {
+  const entry = pageFile[path] && manifest[`src/pages/${pageFile[path]}.tsx`];
+  if (!entry) return '';
+  const files = new Set([entry.file]);
+  const walk = (key) => (manifest[key]?.imports || []).forEach((k) => { if (!manifest[k].isEntry && !files.has(manifest[k].file)) { files.add(manifest[k].file); walk(k); } });
+  walk(`src/pages/${pageFile[path]}.tsx`);
+  return [...files].filter((f) => !template.includes(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`).join('\n    ');
+}
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const pharmacy = {
@@ -50,7 +61,7 @@ function render(route) {
   if (route.path === '/') {
     html = html.replace('<!--route-preload-->', '<link rel="preload" as="image" href="/images/branch-wide.webp" imagesrcset="/images/branch-wide-480.webp 480w, /images/branch-wide.webp 828w" imagesizes="(min-width: 1000px) 50vw, 100vw" fetchpriority="high" />\n    <script type="application/ld+json">' + JSON.stringify(pharmacy) + '</script>');
   }
-  return html.replace('<!--route-preload-->', '');
+  return html.replace('<!--route-preload-->', preloadsFor(route.path));
 }
 
 for (const route of meta.routes) {
@@ -59,4 +70,5 @@ for (const route of meta.routes) {
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${meta.routes.map((r) => `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+rmSync(join(dist, '.vite'), { recursive: true, force: true }); // build manifest is not needed in production
 console.log(`prerender: ${meta.routes.length} routes written for ${site}`);

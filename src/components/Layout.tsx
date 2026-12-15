@@ -49,7 +49,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return <>
     <a className="skip-link" href="#main">Skip to main content</a>
-    <div className="utility-bar">
+    <aside className="utility-bar" aria-label="Slogan, opening status and Smart Care number">
       <div className="wrap utility-inner">
         <span className="utility-slogan">To Live Better<b aria-hidden="true">.</b><span className="utility-place utility-hide-sm">Kitwe, Zambia · since {company.established}</span></span>
         <div className="utility-links">
@@ -57,7 +57,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <a href={`tel:${company.smartCarePhoneLinks[0]}`}><Phone size={14} aria-hidden="true" /><span className="utility-hide-sm">Smart Care</span> {company.smartCarePhones[0]}</a>
         </div>
       </div>
-    </div>
+    </aside>
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="wrap header-inner">
         <Link className="brand" to="/" aria-label="Bantu Pharmacy Limited, home"><img src={LOGO} alt="Bantu Pharmacy" width={94} height={54} /></Link>
