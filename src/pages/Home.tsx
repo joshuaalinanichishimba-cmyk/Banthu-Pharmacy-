@@ -20,7 +20,7 @@ export default function Home() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1 id="hero-title"><span className="hero-company">Bantu Pharmacy Limited · Kitwe, Zambia</span><span className="slogan"><Slogan stacked /></span></h1>
+          <h1 id="hero-title"><span className="hero-company">Bantu Pharmacy Limited</span><span className="slogan"><span className="w">To</span> <span className="w">Live</span><br /><span className="w">Better<span className="slogan-stop" aria-hidden="true">.</span></span></span></h1>
           <p className="hero-sub">Quality healthcare, professional pharmaceutical services and trusted support for individuals, families and institutions.</p>
           <div className="btn-row">
             <Link className="btn" to="/branches"><MapPin size={18} aria-hidden="true" />Find a branch</Link>
@@ -29,7 +29,7 @@ export default function Home() {
           <div className="hero-meta">
             <BranchStatus branch={primaryBranch} compact prefix={`${primaryBranch.name}, Zambia Way:`} />
             {rating && <a href={googleLinks.reviews} target="_blank" rel="noopener noreferrer"><Stars value={rating.rating} size={15} /><span>{rating.rating.toFixed(1)} on Google · {rating.count} reviews</span><span className="visually-hidden"> (opens Google reviews)</span></a>}
-            <span>Serving Kitwe since {company.established}</span>
+            <span>Kitwe, Zambia · since {company.established}</span>
           </div>
         </div>
         <div className="hero-visual">
