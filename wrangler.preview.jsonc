@@ -3,7 +3,6 @@
 //   npx wrangler deploy --config wrangler.preview.jsonc).
 // The live "bantu-pharmacy" Worker is not affected by this file.
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "bantu-pharmacy-preview",
   "compatibility_date": "2026-12-01",
   "assets": {

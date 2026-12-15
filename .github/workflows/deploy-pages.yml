@@ -19,8 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: redesign/premium-december
 
       - uses: actions/setup-node@v4
         with:
@@ -33,15 +31,18 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for p in Path('src').rglob('*'):
-              if p.suffix in ('.tsx', '.ts', '.css'):
-                  s = p.read_text()
-                  s = s.replace('BrowserRouter', 'HashRouter')
-                  s = s.replace('/images/', '/Banthu-Pharmacy-/images/')
-                  p.write_text(s)
+          files = [p for p in Path('src').rglob('*') if p.suffix in ('.tsx', '.ts', '.css')] + [Path('index.html')]
+          for p in files:
+              s = p.read_text()
+              for prefix in ('/images/', '/fonts/'):
+                  s = s.replace(prefix, '/Banthu-Pharmacy-' + prefix)
+              p.write_text(s)
           PY
 
-      - run: npm run build -- --base=/Banthu-Pharmacy-/
+      # Hash routing: GitHub Pages has no SPA fallback. Per-route prerendering is for Cloudflare/Vercel only.
+      - run: npx tsc -b && npx vite build --base=/Banthu-Pharmacy-/
+        env:
+          VITE_ROUTER: hash
 
       - run: cp dist/index.html dist/404.html
 
