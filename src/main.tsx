@@ -1,13 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, HashRouter } from 'react-router-dom';
 import App from './App';
-import './styles/site.css';
-import './styles/premium.css';
-import './styles/second-stage.css';
-import './styles/canva-direction.css';
-import './styles/design-polish.css';
-import './styles/visual-refresh.css';
-import './styles/footer-refinement.css';
-import './styles/google-rating.css';
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
+import './styles/fonts.css';
+import './styles/app.css';
+
+// Static hosts without SPA fallback (e.g. GitHub Pages previews) can build with VITE_ROUTER=hash.
+const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter;
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Router><App /></Router></React.StrictMode>);

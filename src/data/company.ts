@@ -23,6 +23,7 @@ export const company = {
     { name: 'Innovation', detail: 'We look for better ways to serve our community and improve access to healthcare.' },
     { name: 'Community', detail: 'We invest in the wellbeing of people in Kitwe and the wider Copperbelt.' },
   ],
+  secondaryLine: 'Trying Our Best to Make Your Lives Better.',
   contactConfirmed: true,
   whatsappNumber: null as string | null,
   social: [] as Array<{ label: string; url: string }>,
@@ -58,3 +59,33 @@ export const faqs = [
   { q: 'How do suppliers contact the company?', a: 'Manufacturers, distributors and authorised suppliers can send their catalogue, product availability and commercial terms to bantupharmacy@gmail.com.' },
   { q: 'Can I order medicines directly online?', a: 'The website currently provides information and enquiry options only. It does not process online medicine orders or payments.' },
 ];
+
+/** Smart Care: only details already published by Bantu Pharmacy. */
+export const smartCare = {
+  summary: 'Quick, efficient and convenient access to the pharmacy team. Call or email to ask about products or services.',
+  prescriptionNote: 'For prescription medicines, please have your prescription ready when you contact the team.',
+  areas: ['Medicines', 'Cosmetics', 'Agro-veterinary'],
+  hoursNote: 'Smart Care operating hours have not yet been published. If a call is not answered, please email or try again during branch opening hours.',
+};
+
+export const services = [
+  { id: 'dispensing', name: 'Prescription dispensing', short: 'Prescription medicines, with our pharmacy professionals explaining use according to the prescription.', detail: 'Bantu Pharmacy supplies prescription medicines. Our pharmacy team can explain medicine use according to the prescription and help customers understand their medication.' },
+  { id: 'otc', name: 'Over-the-counter products', short: 'Everyday healthcare needs and the product options available at our branches.', detail: 'Enquire about common pharmacy products and everyday healthcare needs. Product availability can vary between branches.' },
+  { id: 'guidance', name: 'Product and pharmacy guidance', short: 'Practical assistance from our pharmacists and pharmacy technicians.', detail: 'Our pharmacists and technicians provide product information and practical assistance based on customer needs.' },
+  { id: 'institutional', name: 'Importing and institutional supply', short: 'Supply enquiries from hospitals, clinics, NGOs, businesses and institutions.', detail: 'Through importing and institutional supply, Bantu Pharmacy Limited welcomes enquiries for pharmaceutical, surgical, cosmetic, agro-veterinary and related healthcare products.' },
+];
+
+export const faqGroups: Record<string, string> = {
+  'Where is Bantu Pharmacy located?': 'Branches & hours',
+  'What are the opening hours?': 'Branches & hours',
+  'How do I check product availability?': 'Products & medicines',
+  'How can I enquire about prescription medicines?': 'Products & medicines',
+  'Can I order medicines directly online?': 'Products & medicines',
+  'Do you supply hospitals and clinics?': 'Organisations & suppliers',
+  'How do suppliers contact the company?': 'Organisations & suppliers',
+  'What is Smart Care?': 'Smart Care',
+};
+faqs.splice(3, 0, { q: 'What is Smart Care?', a: 'Smart Care is Bantu Pharmacy\'s convenient way to reach the pharmacy team by telephone (+260 975 447 770 or +260 968 282 666) or email (bantupharmacy.smartcare@gmail.com) to ask about medicines, cosmetics, agro-veterinary products and services. Please have your prescription ready for prescription medicines.' });
+
+/** Primary customer branch used for quick actions (the only branch with a published phone and hours). */
+export const primaryBranch = branches.find((b) => b.id === 'shop-5')!;

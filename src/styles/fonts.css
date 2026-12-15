@@ -1,0 +1,25 @@
+/* Self-hosted variable fonts (SIL Open Font License). Latin subset only. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/fraunces-opsz.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/fraunces-opsz-italic.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/fonts/public-sans.woff2') format('woff2-variations');
+}
+/* Metric-matched fallbacks reduce layout shift while the web fonts load. */
+@font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; }
+@font-face { font-family: 'Public Sans Fallback'; src: local('Arial'); size-adjust: 101%; ascent-override: 95%; descent-override: 23%; }
