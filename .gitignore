@@ -15,3 +15,5 @@ dist/
 .vercel/
 *.log
 *.tsbuildinfo
+test-results/
+playwright-report/
